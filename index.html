@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="禮記選・學習輿圖——以〈曲禮〉為徑，串聯文本選讀、邏輯思辨、風雅敘事與曲禮小劇場四驛的中國古風互動學習地圖。">
+<meta name="theme-color" content="#FAF3E1">
+<title>禮記選・學習輿圖｜曲禮遊學之路</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lxgw-wenkai-tc@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lxgw-wenkai-tc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/700.css">
+<style>
+:root{
+  --paper:#FAF3E1; --paper-2:#FFFBF0; --paper-3:#F1E5C9;
+  --ink:#3C3222; --ink-soft:#7C6C52; --line:#E4D5B4;
+  --cinnabar:#C13B22; --cinnabar-deep:#992711; --cinnabar-soft:#F4CDBB;
+  --gold:#C0912B; --gold-soft:#E6C87E; --gold-deep:#9A7118;
+  --jade:#2F7D5F; --jade-deep:#1E5A44; --jade-light:#9CCDB4; --jade-mist:#E3F0E4;
+  --sky:#8FC0DD; --sky-deep:#4C86AE; --sky-mist:#DCEEF6;
+  --peach:#F6C87E; --rose:#E8909C; --wood:#A97C4F;
+  --ok:#2E8B57; --warn:#D9821B; --danger:#BF3A2B; --info:#3E76A8;
+  --font-d:'LXGW WenKai TC','Kaiti TC','BiauKai','DFKai-SB','KaiTi','Noto Serif TC',serif;
+  --font-b:'Noto Serif TC','Songti TC','PMingLiU',serif;
+  --nav-h:76px; --shadow:0 12px 34px rgba(90,62,25,.13);
+  --m-sky1:#BFE2F2; --m-sky2:#F7E9C9; --m-sun:#F2B24C; --m-sun2:#E58A3A;
+  --m-far1:#B7D4E2; --m-far2:#9CC6C0; --m-mid1:#9CCDB4; --m-mid2:#4E9578;
+  --m-ground1:#E9F2DF; --m-ground2:#F4E9CD; --m-river1:#A9D3E6; --m-river2:#BFE0D2;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-b);color:var(--ink);background:var(--paper);line-height:1.7;overflow-x:hidden;overflow-x:clip}
+[id]{scroll-margin-top:92px}
+button{font:inherit;color:inherit}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--font-d);font-weight:400}
+::selection{background:var(--gold-soft);color:var(--ink)}
+*{scrollbar-width:thin;scrollbar-color:var(--gold) var(--paper-3)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--paper-3);border-radius:99px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--cinnabar),var(--gold));border-radius:99px;border:2px solid var(--paper-3)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--cinnabar-deep),var(--gold-deep))}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px dashed var(--cinnabar);outline-offset:3px}
+body::after{content:'';position:fixed;inset:0;z-index:300;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+.bg-aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(1100px 560px at 88% -6%,rgba(246,200,126,.4),transparent 62%),
+             radial-gradient(900px 540px at -12% 32%,rgba(156,205,180,.32),transparent 60%),
+             radial-gradient(1000px 620px at 112% 82%,rgba(143,192,221,.26),transparent 60%);
+  animation:hueDrift 26s ease-in-out infinite alternate}
+@keyframes hueDrift{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(9deg)}}
+.wrap{width:min(1180px,92%);margin:0 auto}
+.sec{padding:88px 0}
+.noscript-bar{background:var(--danger);color:#FFF6E6;text-align:center;padding:10px 16px;font-size:14px;letter-spacing:.1em}
+/* ---------- shared pieces ---------- */
+.seal{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#C8432A,#A52A11);color:#FFF3E0;font-family:var(--font-d);border-radius:9px;box-shadow:inset 0 0 0 2px rgba(255,240,214,.4),0 3px 8px rgba(122,42,17,.28);line-height:1}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-d);font-size:16px;letter-spacing:.12em;padding:12px 22px;border-radius:12px;border:1.5px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s,color .25s,border-color .25s;text-decoration:none;white-space:nowrap}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary{background:linear-gradient(135deg,#C8432A,#A52A11);color:#FFF6E6;border-color:var(--gold-soft);box-shadow:0 6px 16px rgba(165,42,17,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(165,42,17,.38)}
+.btn-primary::after{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,246,220,.5),transparent);transform:skewX(-20deg);transition:left .55s ease}
+.btn-primary:hover::after{left:130%}
+.btn-ghost{background:var(--paper-2);border-color:var(--gold-soft);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--cinnabar);color:var(--cinnabar);transform:translateY(-2px)}
+.btn-jade{background:linear-gradient(135deg,#2F8A63,#1E5A44);color:#F2FBEE;border-color:var(--jade-light);box-shadow:0 6px 16px rgba(30,90,68,.28)}
+.btn-jade:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(30,90,68,.34)}
+.btn-sm{font-size:14px;padding:9px 14px;border-radius:10px;letter-spacing:.08em}
+.btn-icon{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:11px;border:1.5px solid var(--line);background:var(--paper-2);color:var(--ink);font-family:var(--font-d);font-size:15px;letter-spacing:.08em;cursor:pointer;transition:.25s;white-space:nowrap}
+.btn-icon:hover{border-color:var(--gold);transform:translateY(-1px)}
+.btn-icon svg{width:17px;height:17px;flex:none}
+.chip{font-size:12px;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);padding:4px 10px;border-radius:99px;letter-spacing:.05em;white-space:nowrap}
+.sec-head{display:flex;align-items:center;gap:18px}
+.sec-seal{width:46px;height:46px;font-size:22px;flex:none;transform:rotate(-4deg)}
+.sec-head h2{font-size:clamp(26px,4vw,38px);letter-spacing:.12em;line-height:1.25}
+.sec-head .br{color:var(--gold);margin:0 2px}
+.sec-sub{font-size:13.5px;color:var(--ink-soft);letter-spacing:.14em;margin-top:4px}
+.sec-line{flex:1;height:2px;min-width:36px;background:linear-gradient(90deg,var(--gold-soft),transparent);position:relative}
+.sec-line::before{content:'✦';position:absolute;left:-4px;top:-10px;color:var(--gold);font-size:12px}
+/* ---------- nav ---------- */
+.site-nav{position:fixed;top:0;left:0;right:0;z-index:150;height:76px;display:flex;align-items:center;gap:14px;padding:0 clamp(16px,4vw,40px);background:rgba(250,243,225,.88);backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px) saturate(1.15);border-bottom:1px solid rgba(192,145,43,.35);transition:height .3s,box-shadow .3s}
+.site-nav.scrolled{height:64px;box-shadow:0 6px 24px rgba(90,62,25,.14)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand-seal{width:42px;height:42px;font-size:22px;transform:rotate(-5deg);transition:.3s}
+.site-nav.scrolled .brand-seal{width:38px;height:38px;font-size:20px}
+.brand-title{font-family:var(--font-d);font-size:19px;letter-spacing:.16em;line-height:1.15}
+.brand-sub{font-size:10.5px;color:var(--ink-soft);letter-spacing:.34em}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-link{position:relative;font-family:var(--font-d);font-size:16px;letter-spacing:.12em;padding:10px 13px;text-decoration:none;color:var(--ink);transition:color .25s}
+.nav-link::after{content:'';position:absolute;left:13px;right:13px;bottom:5px;height:2px;background:linear-gradient(90deg,var(--cinnabar),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .28s}
+.nav-link:hover,.nav-link.active{color:var(--cinnabar)}
+.nav-link:hover::after,.nav-link.active::after{transform:scaleX(1)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.js-sound[aria-pressed="true"]{border-color:var(--jade);color:var(--jade-deep)}
+.js-sound[aria-pressed="false"]{color:var(--ink-soft)}
+.snd-dot{width:7px;height:7px;border-radius:50%;background:var(--jade);flex:none}
+.js-sound[aria-pressed="false"] .snd-dot{background:var(--danger)}
+.snd-slash{display:none}
+.js-sound[aria-pressed="false"] .snd-slash{display:block}
+.menu-btn{display:none;width:42px;height:42px;border:1.5px solid var(--line);border-radius:11px;background:var(--paper-2);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+.menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-panel{position:fixed;top:0;left:0;right:0;z-index:140;background:var(--paper-2);border-bottom:1px solid var(--gold-soft);box-shadow:0 18px 40px rgba(90,62,25,.18);padding:92px 22px 20px;transform:translateY(-105%);transition:transform .38s cubic-bezier(.22,.9,.3,1);visibility:hidden}
+.nav-panel.open{transform:none;visibility:visible}
+.panel-links{display:flex;flex-direction:column}
+.panel-links a{font-family:var(--font-d);font-size:18px;letter-spacing:.2em;padding:13px 6px;text-decoration:none;border-bottom:1px dashed var(--line);display:flex;align-items:center;gap:12px}
+.panel-links a::before{content:'✦';color:var(--gold);font-size:12px}
+.panel-links a.active{color:var(--cinnabar)}
+.panel-foot{display:flex;gap:12px;margin-top:16px;align-items:center}
+.panel-foot .btn{flex:1}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:calc(var(--nav-h) + 34px) 0 90px}
+.hero-svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-svg g[data-plx]{will-change:transform}
+.hero-inner{position:relative;z-index:2;width:min(1180px,92%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:44px;align-items:center}
+.hero-over{display:flex;align-items:center;gap:12px;font-family:var(--font-d);font-size:14.5px;letter-spacing:.35em;color:var(--jade-deep)}
+.hero-over::before{content:'';width:42px;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.hero-title{font-size:clamp(56px,9vw,104px);line-height:1.06;letter-spacing:.08em;margin-top:12px;display:flex;align-items:flex-start;gap:20px;color:var(--ink)}
+.title-seal{width:64px;height:64px;font-size:23px;line-height:1.15;transform:rotate(-6deg);margin-top:16px;flex:none;text-align:center}
+.hero-t2{font-family:var(--font-d);font-size:clamp(23px,3.4vw,38px);color:var(--cinnabar);letter-spacing:.58em;margin-top:12px}
+.hero-p{max-width:565px;font-size:16.5px;line-height:2.05;color:var(--ink-soft);margin:22px 0 28px}
+.hero-p b{color:var(--jade-deep);font-weight:700}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.stat{display:flex;align-items:baseline;gap:9px}
+.stat b{font-family:var(--font-d);font-weight:400;font-size:34px;color:var(--cinnabar);line-height:1}
+.stat span{font-size:12.5px;color:var(--ink-soft);letter-spacing:.22em}
+.hero-motto{display:flex;gap:20px;align-items:flex-start}
+.motto-col{writing-mode:vertical-rl;font-family:var(--font-d);font-size:23px;letter-spacing:.34em;color:var(--ink);background:rgba(255,251,240,.66);border:1px solid var(--line);padding:20px 11px;border-radius:10px;height:236px;box-shadow:0 6px 18px rgba(90,62,25,.08)}
+.motto-col:nth-child(2){margin-top:36px}
+.motto-col:nth-child(3){margin-top:72px}
+.motto-seal{width:36px;height:36px;font-size:17px;margin-top:104px;transform:rotate(6deg)}
+.scroll-cue{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink-soft);font-family:var(--font-d);font-size:12.5px;letter-spacing:.32em}
+.cue-line{width:2px;height:36px;background:linear-gradient(var(--cinnabar),transparent);animation:cueDrop 1.9s ease-in-out infinite}
+@keyframes cueDrop{0%{transform:translateY(-6px);opacity:0}40%{opacity:1}100%{transform:translateY(9px);opacity:0}}
+.hero-in{opacity:0;animation:fadeUp .95s cubic-bezier(.22,.9,.3,1) forwards;animation-delay:var(--hd,0s)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+/* ---------- svg shared anims ---------- */
+svg text{font-family:var(--font-d);user-select:none;-webkit-user-select:none}
+stop{transition:stop-color .8s ease}
+.cloud-g{transition:opacity .8s}
+.cloud-inner{animation:cloudDrift 14s ease-in-out infinite alternate}
+.d2 .cloud-inner{animation-duration:19s;animation-delay:-6s}
+.d3 .cloud-inner{animation-duration:23s;animation-delay:-11s}
+.d4 .cloud-inner{animation-duration:17s;animation-delay:-3s}
+@keyframes cloudDrift{from{transform:translate(0,0)}to{transform:translate(30px,7px)}}
+.no-clouds .cloud-g{opacity:0}
+.sun-rays{animation:spinSlow 70s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.sun-glow{animation:glowPulse 5s ease-in-out infinite alternate}
+@keyframes glowPulse{from{opacity:.18}to{opacity:.34}}
+.flow{stroke-dasharray:12 16;animation:flowMove 2.6s linear infinite}
+@keyframes flowMove{to{stroke-dashoffset:-28}}
+.boat-inner{animation:boatBob 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes boatBob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-4px) rotate(1.4deg)}}
+.crane-g{animation:craneFly 46s linear infinite}
+.crane-g.c2{animation-duration:64s;animation-delay:-28s}
+@keyframes craneFly{0%{transform:translate(-170px,150px)}50%{transform:translate(610px,112px)}100%{transform:translate(1390px,158px)}}
+.hero-crane{animation:heroCrane 54s linear infinite}
+.hero-crane.hc2{animation-duration:72s;animation-delay:-34s}
+@keyframes heroCrane{0%{transform:translate(-220px,190px)}50%{transform:translate(700px,140px)}100%{transform:translate(1660px,205px)}}
+/* ---------- map ---------- */
+.map-shell{margin-top:32px;background:var(--paper-2);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.map-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:15px 20px;border-bottom:1px dashed var(--line);background:linear-gradient(180deg,#FFFDF6,#FBF4E2)}
+.prog{display:flex;align-items:center;gap:12px;margin-right:auto}
+.prog-label{font-family:var(--font-d);font-size:16px;letter-spacing:.16em;white-space:nowrap}
+.prog-bar{width:170px;height:10px;border-radius:99px;background:var(--paper-3);border:1px solid var(--line);overflow:hidden}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--cinnabar),var(--gold));border-radius:99px;transition:width .6s cubic-bezier(.22,.9,.3,1)}
+.prog-text{font-family:var(--font-d);font-size:15px;color:var(--cinnabar);letter-spacing:.08em;min-width:56px;white-space:nowrap}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:11px;overflow:hidden;background:var(--paper-2)}
+.seg button{padding:9px 14px;font-family:var(--font-d);font-size:15px;letter-spacing:.1em;color:var(--ink-soft);background:transparent;border:0;cursor:pointer;transition:.25s}
+.seg button[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold-soft),#EFD9A0);color:var(--ink)}
+.tool-btn[aria-pressed="true"]{border-color:var(--sky-deep);color:var(--sky-deep);background:var(--sky-mist)}
+.tool-btn.armed{border-color:var(--danger);color:#FFF6E6;background:var(--danger)}
+.map-stage{position:relative}
+.map-scroll{position:relative;overflow-x:auto;overflow-y:hidden}
+.map-scroll svg{display:block;width:100%;min-width:920px;max-width:none;height:auto}
+.map-fade{position:absolute;top:0;bottom:0;width:46px;pointer-events:none;opacity:0;transition:opacity .3s;z-index:3}
+.map-fade.l{left:0;background:linear-gradient(90deg,var(--paper-2),transparent)}
+.map-fade.r{right:0;background:linear-gradient(-90deg,var(--paper-2),transparent)}
+.map-stage.can-scroll .map-fade{opacity:1}
+.map-foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 20px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink-soft)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.lg{display:flex;align-items:center;gap:7px;letter-spacing:.06em}
+.lg i{width:12px;height:12px;border-radius:50%;border:2.5px solid var(--cinnabar);background:var(--paper-2);flex:none}
+.lg-visit i{border-color:var(--gold)}
+.lg-done i{border-color:var(--jade);background:var(--jade)}
+.lg-trail i{width:20px;height:0;border:0;border-top:3px dotted var(--gold);border-radius:0}
+.map-hint{margin-left:auto;font-family:var(--font-d);letter-spacing:.12em;color:var(--jade-deep)}
+.map-svg .station{cursor:pointer;outline:none}
+.map-svg .lm{transition:transform .35s cubic-bezier(.34,1.4,.64,1)}
+.map-svg .station:hover .lm,.map-svg .station:focus-visible .lm{transform:translateY(-6px)}
+.map-svg .ring{fill:var(--paper-2);stroke:var(--cinnabar);stroke-width:3;transition:stroke .3s,stroke-width .2s}
+.map-svg .num{font-size:24px;fill:var(--cinnabar);text-anchor:middle;transition:fill .3s}
+.map-svg .halo{fill:none;stroke:var(--cinnabar);stroke-width:2;opacity:.6;transform-box:fill-box;transform-origin:center;animation:haloPulse 2.8s ease-out infinite}
+.map-svg .station.visited .ring,.map-svg .station.visited .halo{stroke:var(--gold)}
+.map-svg .station.completed .ring,.map-svg .station.completed .halo{stroke:var(--jade)}
+.map-svg .station.completed .num{fill:var(--jade-deep)}
+.map-svg .station.completed .halo{animation-duration:4.4s}
+.map-svg .station:focus-visible .ring{stroke-width:5.5}
+@keyframes haloPulse{0%{transform:scale(.85);opacity:.7}75%{transform:scale(1.32);opacity:0}100%{transform:scale(1.32);opacity:0}}
+.map-svg .plaque rect{fill:rgba(255,251,240,.96);stroke:var(--gold-soft);stroke-width:1.5;transition:stroke .3s}
+.map-svg .station:hover .plaque rect{stroke:var(--cinnabar)}
+.map-svg .pName{font-size:19px;fill:var(--ink);text-anchor:middle;letter-spacing:2px}
+.map-svg .pSub{font-size:11.5px;fill:var(--ink-soft);text-anchor:middle;letter-spacing:1px}
+.map-svg .pDot{fill:var(--cinnabar);transition:fill .3s}
+.map-svg .visited .pDot{fill:var(--gold)}
+.map-svg .completed .pDot{fill:var(--jade)}
+.doneSeal{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:.35s cubic-bezier(.34,1.56,.64,1)}
+.completed .doneSeal{opacity:1;transform:scale(1)}
+.doneSeal circle{fill:var(--jade);stroke:#FFFDF4;stroke-width:2}
+.doneSeal path{stroke:#FFFDF4;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.trail-beads{animation:beadMove 1.8s linear infinite}
+@keyframes beadMove{to{stroke-dashoffset:-15}}
+.flag-cloth{transform-box:fill-box;transform-origin:left center;animation:flagWave 2.4s ease-in-out infinite}
+@keyframes flagWave{0%,100%{transform:skewX(0deg)}50%{transform:skewX(7deg)}}
+.willow-top{transform-box:fill-box;transform-origin:top center;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2.4deg)}}
+.cartouche rect{fill:rgba(255,251,240,.93);stroke:var(--gold);stroke-width:1.5}
+.cartouche text{fill:var(--ink);font-size:17px;letter-spacing:5px}
+/* ---------- station cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:22px;margin-top:34px}
+.station-card{position:relative;background:var(--paper-2);border:1px solid var(--line);border-radius:18px;padding:22px 20px 18px;box-shadow:0 6px 18px rgba(90,62,25,.08);transition:transform .3s,box-shadow .3s,border-color .3s;display:flex;flex-direction:column;gap:12px}
+.station-card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(90,62,25,.16);border-color:var(--gold-soft)}
+.card-top{display:flex;align-items:center;gap:12px}
+.card-seal{width:44px;height:44px;font-size:22px;flex:none;transition:box-shadow .3s}
+.station-card.visited .card-seal{box-shadow:inset 0 0 0 2px rgba(255,240,214,.4),0 0 0 3px var(--gold-soft)}
+.card-form{margin-left:auto;font-size:11.5px;color:var(--jade-deep);background:var(--jade-mist);border:1px solid var(--jade-light);padding:4px 10px;border-radius:99px;letter-spacing:.06em;white-space:nowrap}
+.card-title{font-size:23px;letter-spacing:.06em;line-height:1.3}
+.card-name{font-size:13px;color:var(--cinnabar);letter-spacing:.04em;margin-top:2px}
+.card-desc{font-size:14px;line-height:1.95;color:var(--ink-soft)}
+.card-chips{display:flex;flex-wrap:wrap;gap:7px}
+.card-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:10px}
+.card-meta b{color:var(--jade-deep);font-weight:700}
+.card-actions{display:flex;gap:10px;margin-top:auto}
+.card-actions .btn{flex:1}
+.card-badge{position:absolute;top:-10px;right:14px;width:40px;height:40px;font-size:19px;background:linear-gradient(160deg,#2F8A63,#1E5A44);transform:rotate(8deg) scale(0);transition:.35s cubic-bezier(.34,1.56,.64,1)}
+.station-card.completed .card-badge{transform:rotate(8deg) scale(1)}
+/* ---------- quotes ---------- */
+#quotes{background:linear-gradient(180deg,var(--jade-mist) 0%,#F7F2DF 100%)}
+.quotes-track{display:flex;gap:18px;overflow-x:auto;padding:12px 4px 22px;margin-top:26px;scroll-snap-type:x proximity}
+.quote-card{flex:0 0 300px;height:330px;perspective:1200px;scroll-snap-align:start;cursor:pointer;outline:none}
+.q-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.3,1)}
+.quote-card.flip .q-inner{transform:rotateY(180deg)}
+.q-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:22px 22px 20px;display:flex;flex-direction:column;border:1.5px solid}
+.q-front{background:var(--paper-2);border-color:var(--gold-soft);box-shadow:0 8px 20px rgba(90,62,25,.1)}
+.q-back{background:linear-gradient(165deg,#EFF7EC,#FDF8EA);border-color:var(--jade-light);transform:rotateY(180deg)}
+.quote-card:focus-visible .q-front{border-color:var(--cinnabar)}
+.q-mark{font-family:var(--font-d);font-size:38px;color:var(--gold-soft);line-height:1}
+.q-text{font-family:var(--font-d);font-size:18.5px;line-height:1.95;color:var(--ink);margin-top:4px;letter-spacing:.04em}
+.q-src{margin-top:auto;display:flex;align-items:center;gap:10px}
+.q-seal{width:34px;height:34px;font-size:14px;border-radius:8px;flex:none}
+.src-xj{background:linear-gradient(160deg,#2F8A63,#1E5A44)}
+.src-zy{background:linear-gradient(160deg,#4C86AE,#33648A)}
+.q-src span{font-size:12.5px;color:var(--ink-soft);letter-spacing:.1em}
+.q-hint{font-size:11.5px;color:var(--gold-deep);margin-top:10px;letter-spacing:.18em}
+.q-back h4{font-size:15px;color:var(--jade-deep);letter-spacing:.24em;margin-bottom:10px}
+.q-tr{font-size:14px;line-height:2;color:var(--ink)}
+.q-copy{margin-top:auto;align-self:flex-start}
+.quotes-nav{display:flex;gap:10px;justify-content:flex-end}
+.q-arrow{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold-soft);background:var(--paper-2);color:var(--cinnabar);font-size:19px;cursor:pointer;transition:.25s;font-family:var(--font-d);line-height:1}
+.q-arrow:hover{background:var(--cinnabar);color:#FFF6E6;transform:scale(1.07)}
+/* ---------- quiz ---------- */
+.quiz-card{max-width:780px;margin:34px auto 0;background:var(--paper-2);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:30px clamp(18px,4vw,40px)}
+.quiz-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.quiz-kicker{font-family:var(--font-d);font-size:16px;letter-spacing:.2em;color:var(--cinnabar)}
+.qdots{display:flex;gap:8px;margin-left:auto}
+.qdot{width:11px;height:11px;border-radius:50%;border:2px solid var(--gold-soft);background:transparent;transition:.3s}
+.qdot.cur{border-color:var(--cinnabar);transform:scale(1.3)}
+.qdot.done{background:var(--jade);border-color:var(--jade)}
+.qdot.miss{background:var(--cinnabar-soft);border-color:var(--cinnabar)}
+.quiz-q{font-size:20.5px;line-height:1.9;margin:18px 0 20px;letter-spacing:.03em}
+.quiz-opts{display:grid;gap:11px}
+.qopt{display:flex;align-items:flex-start;gap:12px;text-align:left;padding:13px 15px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-family:var(--font-b);font-size:15px;line-height:1.8;color:var(--ink);transition:border-color .25s,background .25s,transform .25s,opacity .25s}
+.qopt:hover{border-color:var(--gold);transform:translateX(4px)}
+.opt-key{flex:none;width:30px;height:30px;border-radius:8px;background:var(--gold-soft);color:var(--ink);font-family:var(--font-d);display:flex;align-items:center;justify-content:center;font-size:16px;margin-top:2px;transition:.25s}
+.quiz-opts.locked .qopt{cursor:default}
+.quiz-opts.locked .qopt:hover{transform:none;border-color:var(--line)}
+.qopt.correct,.quiz-opts.locked .qopt.correct:hover{border-color:var(--jade);background:var(--jade-mist)}
+.qopt.correct .opt-key{background:var(--jade);color:#FFFDF4}
+.qopt.wrong,.quiz-opts.locked .qopt.wrong:hover{border-color:var(--danger);background:#FBE9E2;animation:shake .4s}
+.qopt.wrong .opt-key{background:var(--danger);color:#FFFDF4}
+.qopt.dim{opacity:.55}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.q-expl{margin-top:18px;border-left:4px solid var(--gold);background:var(--paper);border-radius:0 12px 12px 0;padding:14px 18px;font-size:14px;line-height:1.95;color:var(--ink-soft);display:none}
+.q-expl.show{display:block;animation:fadeUp .45s ease}
+.q-expl b{color:var(--jade-deep)}
+.q-ref{display:block;margin-top:6px;font-size:13px;color:var(--cinnabar)}
+.quiz-foot{display:flex;align-items:center;gap:12px;margin-top:20px}
+.quiz-score{font-family:var(--font-d);font-size:15px;color:var(--ink-soft);letter-spacing:.1em}
+.quiz-next{margin-left:auto;display:none}
+.quiz-next.show{display:inline-flex}
+.quiz-result{text-align:center;padding:8px 0 4px}
+.result-seal{width:86px;height:86px;font-size:40px;margin:6px auto 14px;transform:rotate(-5deg)}
+.result-rank{font-size:26px;letter-spacing:.15em}
+.result-score{font-family:var(--font-d);font-size:17px;color:var(--cinnabar);margin:8px 0 4px;letter-spacing:.1em}
+.result-note{font-size:14px;color:var(--ink-soft);line-height:2;max-width:520px;margin:8px auto 20px}
+.result-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.quiz-best{font-size:13px;color:var(--ink-soft);text-align:center;margin-top:16px;letter-spacing:.12em}
+/* ---------- links ---------- */
+.links-list{display:flex;flex-direction:column;gap:14px;margin-top:30px}
+.link-row{display:flex;align-items:center;gap:16px;background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:.25s;flex-wrap:wrap}
+.link-row:hover{border-color:var(--gold-soft);box-shadow:0 10px 24px rgba(90,62,25,.12)}
+.link-seal{width:40px;height:40px;font-size:19px;flex:none}
+.link-info{flex:1;min-width:220px}
+.link-name{font-family:var(--font-d);font-size:17px;letter-spacing:.04em}
+.link-url{font-size:12px;color:var(--ink-soft);word-break:break-all;margin-top:3px;font-family:ui-monospace,Consolas,monospace}
+.link-actions{display:flex;gap:10px}
+.links-note{margin-top:18px;font-size:13.5px;color:var(--ink-soft);line-height:1.95}
+.copyall-row{display:flex;justify-content:flex-end;margin-top:14px}
+/* ---------- footer ---------- */
+.site-foot{margin-top:60px;background:linear-gradient(170deg,#20473B,#17362D);color:#EFE6CC;padding:60px 0 30px;position:relative;overflow:hidden}
+.foot-mark{position:absolute;right:-26px;bottom:-70px;font-family:var(--font-d);font-size:280px;color:rgba(230,200,126,.07);line-height:1;pointer-events:none}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;position:relative}
+.foot-motto{font-size:23px;line-height:1.95;letter-spacing:.1em;color:#F6ECCF}
+.foot-src{font-size:13px;color:#C9BD9C;margin-top:10px;letter-spacing:.12em}
+.foot-h{font-size:15px;color:var(--gold-soft);letter-spacing:.32em;margin-bottom:14px}
+.foot-links{display:flex;flex-direction:column;gap:9px}
+.foot-links a{color:#E8DFC2;text-decoration:none;font-size:14px;letter-spacing:.06em;transition:.2s;width:fit-content}
+.foot-links a:hover{color:var(--gold-soft);transform:translateX(4px)}
+.foot-bottom{margin-top:44px;padding-top:18px;border-top:1px solid rgba(230,200,126,.25);display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:#BFB493;letter-spacing:.08em;position:relative}
+.to-top-link{margin-left:auto;color:var(--gold-soft);cursor:pointer;background:none;border:none;font-family:var(--font-d);font-size:14px;letter-spacing:.22em}
+.to-top-link:hover{text-decoration:underline;text-underline-offset:4px}
+/* ---------- drawer ---------- */
+.dw-backdrop{position:fixed;inset:0;background:rgba(46,36,20,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:170}
+.dw-backdrop.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100vh;height:100dvh;width:min(470px,100vw);background:var(--paper-2);z-index:180;transform:translateX(105%);visibility:hidden;transition:transform .45s cubic-bezier(.22,.9,.3,1),visibility .45s;box-shadow:-18px 0 50px rgba(60,40,15,.25);display:flex;flex-direction:column;border-left:1px solid var(--gold-soft)}
+.drawer.show{transform:none;visibility:visible}
+.dw-head{position:relative;padding:24px 26px 18px;background:linear-gradient(160deg,#FBF1DC,#F6E7C6);border-bottom:1px solid var(--line)}
+.dw-kicker{font-size:12.5px;color:var(--cinnabar);letter-spacing:.3em;font-family:var(--font-d)}
+.dw-title-row{display:flex;align-items:center;gap:14px;margin-top:10px}
+.dw-seal{width:52px;height:52px;font-size:26px;transform:rotate(-5deg);flex:none}
+.dw-title{font-size:27px;letter-spacing:.06em;line-height:1.2}
+.dw-sub{font-size:13px;color:var(--ink-soft);margin-top:3px;letter-spacing:.08em}
+.dw-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper-2);color:var(--ink-soft);font-size:16px;cursor:pointer;transition:.3s;line-height:1}
+.dw-close:hover{transform:rotate(90deg);border-color:var(--cinnabar);color:var(--cinnabar)}
+.dw-body{flex:1;overflow-y:auto;padding:22px 26px 26px}
+.dw-form-tag{display:inline-block;font-size:12.5px;color:var(--jade-deep);background:var(--jade-mist);border:1px solid var(--jade-light);padding:5px 12px;border-radius:99px;letter-spacing:.1em;margin-bottom:14px}
+.dw-desc{font-size:15px;line-height:2.05}
+.dw-sec-h{font-family:var(--font-d);font-size:15px;color:var(--cinnabar);letter-spacing:.25em;margin:20px 0 10px;display:flex;align-items:center;gap:10px}
+.dw-sec-h::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--gold-soft),transparent)}
+.dw-points{list-style:none;display:flex;flex-direction:column;gap:9px}
+.dw-points li{position:relative;padding-left:22px;font-size:14px;line-height:1.9;color:var(--ink-soft)}
+.dw-points li::before{content:'✦';position:absolute;left:0;top:1px;color:var(--gold);font-size:12px}
+.dw-chips{display:flex;flex-wrap:wrap;gap:8px}
+.dw-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:20px}
+.meta-cell{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.meta-cell b{display:block;font-size:11px;color:var(--ink-soft);letter-spacing:.24em;font-weight:400;margin-bottom:4px}
+.meta-cell span{font-size:13.5px;color:var(--jade-deep);font-family:var(--font-d);letter-spacing:.03em;line-height:1.55;display:block}
+.dw-foot{padding:16px 26px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;background:var(--paper-2)}
+.dw-cta-row{display:flex;gap:10px}
+.dw-cta-row .btn-primary{flex:1}
+.dw-domain{font-size:11.5px;color:var(--ink-soft);text-align:center;letter-spacing:.04em;word-break:break-all}
+.dw-nav-row{display:flex;gap:10px;justify-content:space-between}
+.dw-nav-row button{background:none;border:none;font-family:var(--font-d);font-size:14px;color:var(--ink-soft);cursor:pointer;letter-spacing:.1em;padding:6px 4px;transition:.2s}
+.dw-nav-row button:hover{color:var(--cinnabar)}
+body.drawer-open{overflow:hidden}
+/* ---------- toast / backtop / petals ---------- */
+.toast-host{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:230;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none;width:min(92vw,480px)}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:12px;background:#FFFDF4;border:1px solid var(--gold-soft);border-left:4px solid var(--cinnabar);border-radius:12px;padding:12px 16px;box-shadow:0 12px 30px rgba(70,45,15,.22);font-size:14px;color:var(--ink);animation:toastIn .4s cubic-bezier(.22,1.2,.36,1);max-width:100%}
+.toast.out{animation:toastOut .3s forwards}
+.t-ico{flex:none;width:26px;height:26px;border-radius:7px;background:linear-gradient(160deg,#C8432A,#A52A11);color:#FFF3E0;font-family:var(--font-d);font-size:14px;display:flex;align-items:center;justify-content:center}
+.t-act{margin-left:6px;background:none;border:none;color:var(--cinnabar);font-family:var(--font-d);font-size:14px;letter-spacing:.1em;cursor:pointer;text-decoration:underline;text-underline-offset:3px;flex:none}
+@keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(10px) scale(.97)}}
+.back-top{position:fixed;right:22px;bottom:24px;width:50px;height:50px;font-size:20px;z-index:95;opacity:0;pointer-events:none;transform:translateY(14px) rotate(-4deg);transition:.35s;border:none;cursor:pointer}
+.back-top.show{opacity:1;pointer-events:auto;transform:translateY(0) rotate(-4deg)}
+.back-top:hover{transform:rotate(0deg) scale(1.07)}
+.petal-canvas{position:fixed;inset:0;z-index:200;pointer-events:none}
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.9,.3,1);transition-delay:var(--d,0s)}
+.rv.on{opacity:1;transform:none}
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .hero-motto{display:none}
+  .hero-inner{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .nav-links{display:none}
+  .menu-btn{display:inline-flex}
+  .nav-cta{display:none}
+  .js-sound .snd-label{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .sec{padding:66px 0}
+  .drawer{top:auto;bottom:0;height:auto;max-height:86vh;max-height:86dvh;width:100vw;border-left:none;border-top:1px solid var(--gold-soft);border-radius:22px 22px 0 0;transform:translateY(108%)}
+  .drawer.show{transform:none}
+  .dw-head::before{content:'';position:absolute;top:8px;left:50%;transform:translateX(-50%);width:44px;height:4px;border-radius:99px;background:var(--line)}
+  .foot-grid{grid-template-columns:1fr}
+  .prog{width:100%;margin-right:0}
+  .prog-bar{flex:1;width:auto}
+  .seg button{padding:8px 10px;font-size:14px}
+  .btn-icon{padding:8px 11px;font-size:14px}
+  .hero-stats{gap:18px}
+  .stat b{font-size:28px}
+  .back-top{right:14px;bottom:16px}
+  .toast-host{bottom:16px}
+  .quote-card{flex-basis:280px}
+  .map-hint{margin-left:0;width:100%}
+}
+@media (max-width:420px){
+  .brand-sub{display:none}
+  .title-seal{width:52px;height:52px;font-size:19px}
+  .hero-title{gap:12px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .rv,.hero-in{opacity:1 !important;transform:none !important}
+  .hero-crane,.crane-g{display:none}
+}
+</style>
+</head>
+<body>
+<div class="bg-aurora" aria-hidden="true"></div>
+<noscript><div class="noscript-bar">此輿圖之互動功能需啟用 JavaScript；下方資源連結仍可逕行前往。</div></noscript>
+
+<!-- ══════════ 導覽 ══════════ -->
+<nav class="site-nav" id="siteNav" aria-label="站內導覽">
+  <a class="brand" href="#top" aria-label="回到卷首">
+    <span class="brand-seal seal">禮</span>
+    <span class="brand-text"><span class="brand-title">禮記選・學習輿圖</span><br><span class="brand-sub">曲禮遊學之路</span></span>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" data-nav="map" href="#map">輿圖</a>
+    <a class="nav-link" data-nav="stations" href="#stations">驛站</a>
+    <a class="nav-link" data-nav="quotes" href="#quotes">名句</a>
+    <a class="nav-link" data-nav="quiz" href="#quiz">小試</a>
+    <a class="nav-link" data-nav="links" href="#links">資源</a>
+  </div>
+  <div class="nav-actions">
+    <button type="button" class="btn-icon js-sound" aria-pressed="true" title="音律開關">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/><line class="snd-slash" x1="4" y1="3" x2="20" y2="21"/></svg>
+      <span class="snd-label">音律・開</span><span class="snd-dot" aria-hidden="true"></span>
+    </button>
+    <a class="btn btn-primary btn-sm nav-cta" href="#map">啟程遊學</a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="開啟選單" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-panel" id="navPanel">
+  <div class="panel-links">
+    <a data-nav="map" href="#map">遊學輿圖</a>
+    <a data-nav="stations" href="#stations">四驛導覽</a>
+    <a data-nav="quotes" href="#quotes">名句拾穗</a>
+    <a data-nav="quiz" href="#quiz">小試身手</a>
+    <a data-nav="links" href="#links">資源彙整</a>
+  </div>
+  <div class="panel-foot">
+    <button type="button" class="btn-icon js-sound" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/><line class="snd-slash" x1="4" y1="3" x2="20" y2="21"/></svg>
+      <span class="snd-label">音律・開</span><span class="snd-dot" aria-hidden="true"></span>
+    </button>
+    <a class="btn btn-primary" href="#map">啟程遊學</a>
+  </div>
+</div>
+
+<!-- ══════════ 卷首 ══════════ -->
+<header class="hero" id="top">
+  <svg class="hero-svg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#AFD9EE"/><stop offset=".55" stop-color="#F3E4C2"/><stop offset="1" stop-color="#FAF3E1"/>
+      </linearGradient>
+      <radialGradient id="hSun" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#F7C56B"/><stop offset="1" stop-color="#E58A3A"/>
+      </radialGradient>
+      <linearGradient id="hFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7D4E2"/><stop offset="1" stop-color="#A9CCC5"/></linearGradient>
+      <linearGradient id="hMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CCDB4"/><stop offset="1" stop-color="#56977B"/></linearGradient>
+      <linearGradient id="hNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FA98C"/><stop offset="1" stop-color="#2F7D5F"/></linearGradient>
+      <linearGradient id="hWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE0EF"/><stop offset="1" stop-color="#D8EEE2"/></linearGradient>
+      <linearGradient id="hFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAF3E1" stop-opacity="0"/><stop offset="1" stop-color="#FAF3E1"/></linearGradient>
+      <g id="cloudSym">
+        <path d="M14 40 Q4 40 4 30 Q4 21 14 20 Q15 8 30 8 Q42 8 46 16 Q52 6 66 8 Q80 10 82 22 Q94 20 98 30 Q102 40 90 42 Z" fill="#FFFFFF" fill-opacity=".92" stroke="#E6C87E" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M30 30 q-8 0 -8 -7 q0 -6 7 -6 q5 0 5 5" fill="none" stroke="#E6C87E" stroke-width="1.6" opacity=".8"/>
+        <path d="M64 30 q-7 0 -7 -6 q0 -5 6 -5 q4 0 4 4" fill="none" stroke="#E6C87E" stroke-width="1.4" opacity=".7"/>
+        <path d="M98 34 h16" stroke="#E6C87E" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+      </g>
+      <path id="roofShape" d="M-64 -6 Q-46 0 -24 3 Q0 6 24 3 Q46 0 64 -6 L40 -26 Q0 -36 -40 -26 Z"/>
+      <rect id="ridgeShape" x="-14" y="-38" width="28" height="5" rx="2"/>
+      <g id="pineSym">
+        <rect x="-3" y="0" width="6" height="16" rx="2" fill="#8A6B4A"/>
+        <path d="M0 -46 L18 -16 L-18 -16 Z" fill="#1E5A44"/>
+        <path d="M0 -30 L22 2 L-22 2 Z" fill="#2F7D5F"/>
+      </g>
+      <g id="birdSym">
+        <path d="M-14 0 Q-4 -10 0 -2 Q4 -10 14 0" fill="none" stroke="#4A3B28" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="0" cy="-1" r="2" fill="#4A3B28"/>
+      </g>
+    </defs>
+    <g data-plx="0.05">
+      <rect x="0" y="0" width="1440" height="760" fill="url(#hSky)"/>
+      <g transform="translate(1150 150)">
+        <circle class="sun-glow" r="70" fill="#F2B24C"/>
+        <circle class="sun-rays" r="56" fill="none" stroke="#E0A93F" stroke-width="2" stroke-dasharray="3 12"/>
+        <circle r="42" fill="url(#hSun)"/>
+      </g>
+    </g>
+    <g data-plx="0.1">
+      <g class="cloud-g d1" transform="translate(150 110)"><g class="cloud-inner"><use href="#cloudSym" transform="scale(1.5)"/></g></g>
+      <g class="cloud-g d2" transform="translate(600 80)"><g class="cloud-inner"><use href="#cloudSym"/></g></g>
+      <g class="cloud-g d3" transform="translate(1010 215)"><g class="cloud-inner"><use href="#cloudSym" transform="scale(1.25)"/></g></g>
+      <g class="cloud-g d4" transform="translate(300 255)"><g class="cloud-inner"><use href="#cloudSym" transform="scale(.8)"/></g></g>
+      <g class="hero-crane"><g transform="scale(1.1)"><use href="#birdSym"/><use href="#birdSym" x="36" y="16"/><use href="#birdSym" x="68" y="6"/></g></g>
+      <g class="hero-crane hc2"><g transform="scale(.75)"><use href="#birdSym"/><use href="#birdSym" x="40" y="14"/></g></g>
+    </g>
+    <g data-plx="0.16">
+      <path d="M0 430 L0 380 Q120 300 240 356 Q330 300 430 350 Q560 268 700 342 Q820 292 930 350 Q1060 280 1180 344 Q1300 300 1440 360 L1440 430 Z" fill="url(#hFar)" opacity=".8"/>
+    </g>
+    <g data-plx="0.28">
+      <path d="M0 520 L0 452 Q160 360 300 430 Q420 352 560 428 Q700 340 860 424 Q1000 356 1140 430 Q1290 372 1440 438 L1440 520 Z" fill="url(#hMid)" opacity=".92"/>
+      <path d="M300 430 Q360 400 410 428 M840 424 Q900 396 950 424" fill="none" stroke="#1E5A44" stroke-width="2" opacity=".14"/>
+    </g>
+    <g data-plx="0.42">
+      <path d="M0 640 L0 560 Q200 492 380 556 Q560 500 760 560 Q980 492 1180 556 Q1330 512 1440 552 L1440 640 Z" fill="url(#hNear)"/>
+      <g transform="translate(1080 540)">
+        <rect x="-28" y="-34" width="7" height="34" fill="#14402F"/>
+        <rect x="21" y="-34" width="7" height="34" fill="#14402F"/>
+        <rect x="-34" y="-38" width="68" height="6" rx="2" fill="#C0912B"/>
+        <use href="#roofShape" transform="translate(0 -38) scale(1.05)" fill="#B0402A" stroke="#7E2913" stroke-width="2"/>
+        <use href="#ridgeShape" transform="translate(0 -38) scale(1.05)" fill="#E6C87E"/>
+        <circle cx="0" cy="-80" r="3.5" fill="#E6C87E"/>
+      </g>
+      <use href="#pineSym" transform="translate(230 588) scale(1.15)"/>
+      <use href="#pineSym" transform="translate(272 598) scale(.85)"/>
+      <use href="#pineSym" transform="translate(940 590) scale(.9)"/>
+      <use href="#pineSym" transform="translate(1240 586) scale(1.2)"/>
+      <use href="#pineSym" transform="translate(1292 598) scale(.8)"/>
+    </g>
+    <g data-plx="0.5">
+      <rect x="0" y="640" width="1440" height="120" fill="url(#hWater)"/>
+      <path class="flow" d="M40 668 Q400 650 760 668 T1440 664" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".55"/>
+      <path class="flow" d="M0 700 Q380 684 760 700 T1440 696" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".4" style="animation-delay:-1.3s"/>
+      <g transform="translate(430 690)"><g class="boat-inner">
+        <path d="M-26 0 Q0 10 26 0 L18 8 Q0 14 -18 8 Z" fill="#A97C4F" stroke="#6E5233" stroke-width="1.5"/>
+        <line x1="0" y1="0" x2="0" y2="-26" stroke="#6E5233" stroke-width="2"/>
+        <path d="M0 -26 Q16 -18 2 -2 Z" fill="#FFFBF0" stroke="#C0912B" stroke-width="1.5"/>
+        <circle cx="-9" cy="-4" r="3" fill="#4A3B28"/>
+      </g></g>
+      <rect x="0" y="690" width="1440" height="70" fill="url(#hFade)"/>
+    </g>
+  </svg>
+  <div class="hero-inner" id="heroContent">
+    <div>
+      <p class="hero-over hero-in" style="--hd:.05s">小戴禮記・四十九篇之首</p>
+      <h1 class="hero-title hero-in" style="--hd:.15s">禮記選<span class="title-seal seal">曲<br>禮</span></h1>
+      <div class="hero-t2 hero-in" style="--hd:.28s">學習輿圖</div>
+      <p class="hero-p hero-in" style="--hd:.4s">以《禮記》首篇〈曲禮〉為徑，串聯<b>文本選讀、邏輯思辨、風雅敘事、曲禮小劇場</b>四座驛站。一步一禮，一景一章——展卷，即啟程。</p>
+      <div class="hero-cta hero-in" style="--hd:.52s">
+        <a class="btn btn-primary" href="#map">啟程遊學</a>
+        <a class="btn btn-ghost" href="#links">資源彙整</a>
+      </div>
+      <div class="hero-stats hero-in" style="--hd:.64s">
+        <div class="stat"><b>四</b><span>驛站</span></div>
+        <div class="stat"><b>六</b><span>則選讀</span></div>
+        <div class="stat"><b>三</b><span>問思辨</span></div>
+        <div class="stat"><b>六</b><span>齣劇場</span></div>
+      </div>
+    </div>
+    <div class="hero-motto hero-in" style="--hd:.5s" aria-hidden="true">
+      <span class="motto-col">毋不敬</span>
+      <span class="motto-col">儼若思</span>
+      <span class="motto-col">安定辭</span>
+      <span class="motto-seal seal">敬</span>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span>徐徐展卷</span><span class="cue-line"></span></div>
+</header>
+
+<main>
+<!-- ══════════ 壹・遊學輿圖 ══════════ -->
+<section id="map" class="sec">
+  <div class="wrap">
+    <header class="sec-head rv">
+      <span class="sec-seal seal">壹</span>
+      <div><h2><span class="br">「</span>遊學輿圖<span class="br">」</span></h2><p class="sec-sub">四驛一徑・由誦讀而思辨，由遊藝而演禮</p></div>
+      <span class="sec-line" aria-hidden="true"></span>
+    </header>
+    <div class="map-shell rv" id="mapShell" data-theme="dawn" style="--d:.1s">
+      <div class="map-toolbar">
+        <div class="prog">
+          <span class="prog-label">遊學歷程</span>
+          <div class="prog-bar" id="progBar" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-label="遊學歷程"><div class="prog-fill" id="progFill"></div></div>
+          <span class="prog-text" id="progText" aria-live="polite">0 / 4 驛</span>
+        </div>
+        <div class="seg" role="group" aria-label="晨昏光影">
+          <button type="button" class="js-theme" data-theme="dawn" aria-pressed="true">晨光</button>
+          <button type="button" class="js-theme" data-theme="dusk" aria-pressed="false">霞光</button>
+        </div>
+        <button type="button" class="btn-icon tool-btn" id="cloudsBtn" aria-pressed="true" title="雲霧舒捲">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17h11a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 8.2 4.5 4.5 0 0 0 6 17Z"/></svg>
+          <span id="cloudsLabel">雲霧・舒</span>
+        </button>
+        <button type="button" class="btn-icon" id="randomBtn" title="隨機探訪一驛">✦ 隨機探訪</button>
+        <button type="button" class="btn-icon tool-btn" id="resetBtn" title="重置遊學歷程">↺ 重置歷程</button>
+      </div>
+      <div class="map-stage" id="mapStage">
+        <div class="map-scroll" id="mapScroll">
+          <svg class="map-svg" viewBox="0 0 1200 640" role="img" aria-label="曲禮遊學輿圖：四座驛站沿金徑相連，可點選印章查看詳情">
+            <defs>
+              <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m-sky1)"/><stop offset="1" style="stop-color:var(--m-sky2)"/></linearGradient>
+              <radialGradient id="gSun" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--m-sun)"/><stop offset="1" style="stop-color:var(--m-sun2)"/></radialGradient>
+              <linearGradient id="gFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m-far1)"/><stop offset="1" style="stop-color:var(--m-far2)"/></linearGradient>
+              <linearGradient id="gMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m-mid1)"/><stop offset="1" style="stop-color:var(--m-mid2)"/></linearGradient>
+              <linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m-ground1)"/><stop offset="1" style="stop-color:var(--m-ground2)"/></linearGradient>
+              <linearGradient id="gRiver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m-river1)"/><stop offset="1" style="stop-color:var(--m-river2)"/></linearGradient>
+              <linearGradient id="gRoofC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8432A"/><stop offset="1" stop-color="#992711"/></linearGradient>
+              <linearGradient id="gRoofJ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F7D5F"/><stop offset="1" stop-color="#1E5A44"/></linearGradient>
+            </defs>
+            <rect x="0" y="0" width="1200" height="336" fill="url(#gSky)"/>
+            <g transform="translate(880 78)">
+              <circle class="sun-glow" r="52" style="fill:var(--m-sun)"/>
+              <circle class="sun-rays" r="44" fill="none" style="stroke:var(--m-sun2)" stroke-width="2" stroke-dasharray="3 11"/>
+              <circle r="34" fill="url(#gSun)"/>
+            </g>
+            <g class="cloud-g d1" transform="translate(150 64)"><g class="cloud-inner"><use href="#cloudSym" transform="scale(1.05)"/></g></g>
+            <g class="cloud-g d2" transform="translate(540 46)"><g class="cloud-inner"><use href="#cloudSym" transform="scale(.78)"/></g></g>
+            <g class="cloud-g d3" transform="translate(795 118)"><g class="cloud-inner"><use href="#cloudSym" transform="scale(.95)"/></g></g>
+            <g class="crane-g"><g transform="scale(.85)"><use href="#birdSym"/><use href="#birdSym" x="38" y="14"/></g></g>
+            <path d="M0 320 L0 268 Q140 208 260 258 Q380 200 520 252 Q660 194 800 248 Q930 200 1060 250 Q1140 222 1200 252 L1200 320 Z" fill="url(#gFar)" opacity=".75"/>
+            <path d="M0 348 L0 300 Q180 214 330 288 Q470 210 640 284 Q800 216 950 286 Q1080 232 1200 288 L1200 348 Z" fill="url(#gMid)" opacity=".9"/>
+            <path d="M0 640 L0 330 Q200 312 420 326 Q640 338 840 322 Q1040 310 1200 324 L1200 640 Z" fill="url(#gGround)"/>
+            <path d="M60 420 Q300 400 520 416 M700 505 Q900 486 1150 500" fill="none" stroke="#9CCDB4" stroke-width="2" opacity=".3"/>
+            <path d="M-20 560 C200 520 320 600 520 560 C700 525 760 585 940 545 C1060 520 1140 555 1220 530 L1220 640 L-20 640 Z" fill="url(#gRiver)" opacity=".95"/>
+            <path d="M-20 560 C200 520 320 600 520 560 C700 525 760 585 940 545 C1060 520 1140 555 1220 530" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity=".6"/>
+            <path class="flow" d="M40 585 Q240 562 430 585 T860 575" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".55"/>
+            <path class="flow" d="M520 612 Q760 594 1000 612" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".4" style="animation-delay:-1.2s"/>
+            <g transform="translate(320 588)"><g class="boat-inner">
+              <path d="M-24 0 Q0 9 24 0 L16 7 Q0 12 -16 7 Z" fill="#A97C4F" stroke="#6E5233" stroke-width="1.5"/>
+              <line x1="0" y1="0" x2="0" y2="-24" stroke="#6E5233" stroke-width="2"/>
+              <path d="M0 -24 Q15 -16 2 -2 Z" fill="#FFFBF0" stroke="#C0912B" stroke-width="1.5"/>
+              <circle cx="-8" cy="-4" r="2.8" fill="#4A3B28"/>
+            </g></g>
+            <g opacity=".5" fill="#8B7B5F">
+              <ellipse cx="470" cy="540" rx="16" ry="7"/><ellipse cx="486" cy="544" rx="9" ry="5"/>
+              <ellipse cx="1090" cy="522" rx="14" ry="6"/><ellipse cx="1104" cy="526" rx="8" ry="4"/>
+            </g>
+            <use href="#pineSym" transform="translate(150 452) scale(1.05)"/>
+            <use href="#pineSym" transform="translate(660 262) scale(.8)"/>
+            <use href="#pineSym" transform="translate(920 332) scale(.95)"/>
+            <use href="#pineSym" transform="translate(390 518) scale(.9)"/>
+            <use href="#pineSym" transform="translate(1130 420) scale(.8)"/>
+            <g transform="translate(695 548)">
+              <path d="M0 0 Q4 -22 -2 -40" fill="none" stroke="#8A6B4A" stroke-width="5" stroke-linecap="round"/>
+              <g transform="translate(-2 -40)"><g class="willow-top">
+                <path d="M0 0 Q-16 14 -20 34" fill="none" stroke="#7FB89C" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M0 0 Q-6 18 -8 40" fill="none" stroke="#7FB89C" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M0 0 Q6 16 4 42" fill="none" stroke="#8FC7AE" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M0 0 Q14 12 18 34" fill="none" stroke="#7FB89C" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M0 0 Q22 8 26 26" fill="none" stroke="#8FC7AE" stroke-width="2.5" stroke-linecap="round"/>
+              </g></g>
+            </g>
+            <path id="trailPath" d="M 95 540 C 150 518, 200 505, 250 460 C 310 405, 420 372, 520 330 C 630 284, 700 400, 790 455 C 880 505, 960 340, 1035 250" fill="none" stroke="#FFFBF0" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+            <path class="trail-beads" d="M 95 540 C 150 518, 200 505, 250 460 C 310 405, 420 372, 520 330 C 630 284, 700 400, 790 455 C 880 505, 960 340, 1035 250" fill="none" stroke="#C0912B" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="1 14"/>
+            <path id="trailProg" d="M 95 540 C 150 518, 200 505, 250 460 C 310 405, 420 372, 520 330 C 630 284, 700 400, 790 455 C 880 505, 960 340, 1035 250" pathLength="100" fill="none" stroke="#C13B22" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0 100" opacity=".95"/>
+            <g transform="translate(95 540)">
+              <ellipse cx="0" cy="4" rx="12" ry="4" fill="#3C3222" opacity=".15"/>
+              <line x1="0" y1="2" x2="0" y2="-46" stroke="#8A6B4A" stroke-width="3" stroke-linecap="round"/>
+              <path class="flag-cloth" d="M0 -46 L30 -38 L0 -30 Z" fill="#C13B22"/>
+              <text x="11" y="-35" text-anchor="middle" font-size="11" fill="#FFF3E0">啟</text>
+              <text x="0" y="22" text-anchor="middle" font-size="13" fill="#7C6C52">啟程</text>
+            </g>
+            <g class="cartouche" transform="translate(34 44)">
+              <rect x="0" y="0" width="38" height="168" rx="8"/>
+              <text x="19" y="34" text-anchor="middle">曲</text>
+              <text x="19" y="56" text-anchor="middle">禮</text>
+              <text x="19" y="78" text-anchor="middle">遊</text>
+              <text x="19" y="100" text-anchor="middle">學</text>
+              <text x="19" y="122" text-anchor="middle">圖</text>
+              <rect x="8" y="140" width="22" height="22" rx="4" fill="#C13B22" stroke="none"/>
+              <text x="19" y="156" text-anchor="middle" font-size="12" fill="#FFF3E0" style="letter-spacing:0">禮</text>
+            </g>
+            <g class="station" id="st-0" data-idx="0" transform="translate(250 460)" tabindex="0" role="button" aria-label="第壹驛・文本選讀：點擊查看詳情">
+              <title>第壹驛・文本選讀（點擊查看）</title>
+              <g class="lm">
+                <rect x="-52" y="-40" width="104" height="10" rx="3" fill="#F1E5C9" stroke="#B7A57F" stroke-width="1.5"/>
+                <rect x="-36" y="-76" width="8" height="36" fill="#992711"/>
+                <rect x="28" y="-76" width="8" height="36" fill="#992711"/>
+                <rect x="-44" y="-82" width="88" height="7" rx="2" fill="#C0912B"/>
+                <use href="#roofShape" transform="translate(0 -82) scale(1.06)" fill="url(#gRoofC)" stroke="#7E2913" stroke-width="2"/>
+                <use href="#ridgeShape" transform="translate(0 -82) scale(1.06)" fill="#E6C87E"/>
+                <rect x="-15" y="-72" width="30" height="17" rx="3" fill="#FFFBF0" stroke="#C0912B" stroke-width="1.5"/>
+                <text x="0" y="-59" text-anchor="middle" font-size="12" fill="#992711">文</text>
+                <g transform="translate(40 -50)">
+                  <rect x="0" y="0" width="22" height="5" rx="1.5" fill="#DCEEF6" stroke="#4C86AE" stroke-width="1"/>
+                  <rect x="2" y="-6" width="22" height="5" rx="1.5" fill="#E3F0E4" stroke="#2F7D5F" stroke-width="1"/>
+                  <rect x="1" y="-12" width="22" height="5" rx="1.5" fill="#F4CDBB" stroke="#C13B22" stroke-width="1"/>
+                </g>
+              </g>
+              <circle class="halo" r="34"/><circle class="ring" r="26"/><text class="num" y="9">壹</text>
+              <g class="doneSeal"><circle cx="20" cy="-20" r="11"/><path d="M15 -20 l4 4 l7 -8"/></g>
+              <g class="plaque"><rect x="-74" y="38" width="148" height="46" rx="10"/><text class="pName" y="59">文本選讀</text><text class="pSub" y="77">釋禮書院・卷讀原典</text><circle class="pDot" cx="60" cy="49" r="4"/></g>
+            </g>
+            <g class="station" id="st-1" data-idx="1" transform="translate(520 330)" tabindex="0" role="button" aria-label="第貳驛・邏輯思辨：點擊查看詳情">
+              <title>第貳驛・邏輯思辨（點擊查看）</title>
+              <g class="lm">
+                <ellipse cx="0" cy="-36" rx="46" ry="8" fill="#F1E5C9" stroke="#B7A57F" stroke-width="1.5"/>
+                <g fill="#1E5A44"><rect x="-33" y="-74" width="6" height="38"/><rect x="-3" y="-74" width="6" height="38"/><rect x="27" y="-74" width="6" height="38"/></g>
+                <rect x="-38" y="-80" width="76" height="6" rx="2" fill="#C0912B"/>
+                <use href="#roofShape" transform="translate(0 -80) scale(.94)" fill="url(#gRoofJ)" stroke="#14402F" stroke-width="2"/>
+                <use href="#ridgeShape" transform="translate(0 -80) scale(.94)" fill="#E6C87E"/>
+                <circle cx="0" cy="-119" r="4" fill="#C0912B"/>
+                <line x1="0" y1="-74" x2="0" y2="-66" stroke="#4A3B28" stroke-width="1.5"/>
+                <g transform="translate(0 -55)">
+                  <circle r="11" fill="#FFFBF0" stroke="#4A3B28" stroke-width="1.5"/>
+                  <path d="M0 -11 A11 11 0 0 1 0 11 A5.5 5.5 0 0 1 0 0 A5.5 5.5 0 0 0 0 -11 Z" fill="#4A3B28"/>
+                  <circle cx="0" cy="-5.5" r="1.8" fill="#FFFBF0"/><circle cx="0" cy="5.5" r="1.8" fill="#4A3B28"/>
+                </g>
+              </g>
+              <circle class="halo" r="34"/><circle class="ring" r="26"/><text class="num" y="9">貳</text>
+              <g class="doneSeal"><circle cx="20" cy="-20" r="11"/><path d="M15 -20 l4 4 l7 -8"/></g>
+              <g class="plaque"><rect x="-74" y="38" width="148" height="46" rx="10"/><text class="pName" y="59">邏輯思辨</text><text class="pSub" y="77">三問辯亭・明辨篤行</text><circle class="pDot" cx="60" cy="49" r="4"/></g>
+            </g>
+            <g class="station" id="st-2" data-idx="2" transform="translate(790 455)" tabindex="0" role="button" aria-label="第參驛・風雅敘事：點擊查看詳情">
+              <title>第參驛・風雅敘事（點擊查看）</title>
+              <g class="lm">
+                <rect x="-58" y="-42" width="116" height="12" rx="3" fill="#C89B62" stroke="#8A6B4A" stroke-width="1.5"/>
+                <rect x="-46" y="-80" width="92" height="38" fill="#F6D7DC" stroke="#C13B22" stroke-width="1.5"/>
+                <path d="M-46 -42 q11.5 10 23 0 q11.5 10 23 0 q11.5 10 23 0 q11.5 10 23 0" fill="#F6D7DC" stroke="#C13B22" stroke-width="1.5"/>
+                <use href="#roofShape" transform="translate(0 -80) scale(1.18)" fill="url(#gRoofC)" stroke="#7E2913" stroke-width="2"/>
+                <use href="#ridgeShape" transform="translate(0 -80) scale(1.18)" fill="#E6C87E"/>
+                <g transform="translate(-58 -62)">
+                  <circle r="12" fill="#C8432A" opacity=".18"/><line x1="0" y1="-22" x2="0" y2="-8" stroke="#7E2913" stroke-width="1.5"/>
+                  <circle r="8" fill="#C8432A" stroke="#7E2913" stroke-width="1.5"/><line x1="0" y1="8" x2="0" y2="14" stroke="#C0912B" stroke-width="2"/>
+                </g>
+                <g transform="translate(58 -62)">
+                  <circle r="12" fill="#C8432A" opacity=".18"/><line x1="0" y1="-22" x2="0" y2="-8" stroke="#7E2913" stroke-width="1.5"/>
+                  <circle r="8" fill="#C8432A" stroke="#7E2913" stroke-width="1.5"/><line x1="0" y1="8" x2="0" y2="14" stroke="#C0912B" stroke-width="2"/>
+                </g>
+                <g transform="translate(0 -60)">
+                  <circle r="10" fill="#FFFBF0" stroke="#C0912B" stroke-width="1.5"/>
+                  <path d="M-6 -2 q3 -4 6 0 M0 -2 q3 -4 6 0" fill="none" stroke="#C13B22" stroke-width="1.5"/>
+                  <path d="M-4 3 q4 4 8 0" fill="none" stroke="#2F7D5F" stroke-width="1.5"/>
+                </g>
+              </g>
+              <circle class="halo" r="34"/><circle class="ring" r="26"/><text class="num" y="9">參</text>
+              <g class="doneSeal"><circle cx="20" cy="-20" r="11"/><path d="M15 -20 l4 4 l7 -8"/></g>
+              <g class="plaque"><rect x="-74" y="38" width="148" height="46" rx="10"/><text class="pName" y="59">風雅敘事</text><text class="pSub" y="77">風雅戲臺・敬學婉謙</text><circle class="pDot" cx="60" cy="49" r="4"/></g>
+            </g>
+            <g class="station" id="st-3" data-idx="3" transform="translate(1035 250)" tabindex="0" role="button" aria-label="第肆驛・曲禮小劇場：點擊查看詳情">
+              <title>第肆驛・曲禮小劇場（點擊查看）</title>
+              <g class="lm">
+                <rect x="-52" y="-62" width="104" height="30" fill="#F1E5C9" stroke="#B7A57F" stroke-width="1.5"/>
+                <g fill="#E4D5B4" stroke="#B7A57F" stroke-width="1"><rect x="-52" y="-68" width="10" height="6"/><rect x="-29" y="-68" width="10" height="6"/><rect x="-5" y="-68" width="10" height="6"/><rect x="19" y="-68" width="10" height="6"/><rect x="42" y="-68" width="10" height="6"/></g>
+                <path d="M-13 -32 L-13 -46 A13 13 0 0 1 13 -46 L13 -32 Z" fill="#1E5A44" opacity=".88"/>
+                <rect x="-32" y="-92" width="64" height="30" fill="#FFFBF0" stroke="#B7A57F" stroke-width="1.5"/>
+                <rect x="-32" y="-92" width="5" height="30" fill="#992711"/><rect x="27" y="-92" width="5" height="30" fill="#992711"/>
+                <rect x="-13" y="-86" width="26" height="15" rx="2" fill="#FBF1DC" stroke="#C0912B" stroke-width="1.2"/>
+                <text x="0" y="-74" text-anchor="middle" font-size="11" fill="#992711">劇</text>
+                <use href="#roofShape" transform="translate(0 -92) scale(.95)" fill="url(#gRoofJ)" stroke="#14402F" stroke-width="2"/>
+                <use href="#ridgeShape" transform="translate(0 -92) scale(.95)" fill="#E6C87E"/>
+                <use href="#roofShape" transform="translate(0 -124) scale(.62)" fill="url(#gRoofC)" stroke="#7E2913" stroke-width="2"/>
+                <use href="#ridgeShape" transform="translate(0 -124) scale(.62)" fill="#E6C87E"/>
+                <g transform="translate(-46 -98)"><line x1="0" y1="0" x2="0" y2="-30" stroke="#8A6B4A" stroke-width="2.5"/><path class="flag-cloth" d="M0 -30 L-22 -24 L0 -18 Z" fill="#C13B22"/></g>
+                <g transform="translate(46 -98)"><line x1="0" y1="0" x2="0" y2="-30" stroke="#8A6B4A" stroke-width="2.5"/><path class="flag-cloth" d="M0 -30 L22 -24 L0 -18 Z" fill="#C13B22"/></g>
+              </g>
+              <circle class="halo" r="34"/><circle class="ring" r="26"/><text class="num" y="9">肆</text>
+              <g class="doneSeal"><circle cx="20" cy="-20" r="11"/><path d="M15 -20 l4 4 l7 -8"/></g>
+              <g class="plaque"><rect x="-74" y="38" width="148" height="46" rx="10"/><text class="pName" y="59">曲禮小劇場</text><text class="pSub" y="77">曲禮劇場・六齣故事</text><circle class="pDot" cx="60" cy="49" r="4"/></g>
+            </g>
+            <g id="traveler" transform="translate(95 540)">
+              <ellipse cx="0" cy="15" rx="12" ry="4" fill="#3C3222" opacity=".16"/>
+              <g id="travelerBody">
+                <path d="M-9 13 Q0 -4 9 13 Z" fill="#C13B22" stroke="#7E2913" stroke-width="1.5"/>
+                <circle cx="0" cy="-7" r="6" fill="#F2D6B3" stroke="#C89B62" stroke-width="1"/>
+                <path d="M-13 -9 Q0 -22 13 -9 Z" fill="#E6C87E" stroke="#C0912B" stroke-width="1.5"/>
+                <line x1="10" y1="12" x2="15" y2="-16" stroke="#8A6B4A" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="15" cy="-17" r="4" fill="#2F7D5F" stroke="#1E5A44" stroke-width="1"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="map-fade l" aria-hidden="true"></div>
+        <div class="map-fade r" aria-hidden="true"></div>
+      </div>
+      <div class="map-foot">
+        <div class="legend">
+          <span class="lg"><i></i>未啟程</span>
+          <span class="lg lg-visit"><i></i>已探訪</span>
+          <span class="lg lg-done"><i></i>已畢（青印）</span>
+          <span class="lg lg-trail"><i></i>金徑・朱跡為已行</span>
+        </div>
+        <span class="map-hint" id="mapHint">點選驛站印章，展開學習詳情</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 貳・四驛導覽 ══════════ -->
+<section id="stations" class="sec">
+  <div class="wrap">
+    <header class="sec-head rv">
+      <span class="sec-seal seal">貳</span>
+      <div><h2><span class="br">「</span>四驛導覽<span class="br">」</span></h2><p class="sec-sub">建議遊學序：誦讀 → 思辨 → 遊藝 → 演禮</p></div>
+      <span class="sec-line" aria-hidden="true"></span>
+    </header>
+    <div class="cards" id="stationCards"></div>
+  </div>
+</section>
+
+<!-- ══════════ 參・名句拾穗 ══════════ -->
+<section id="quotes" class="sec">
+  <div class="wrap">
+    <header class="sec-head rv">
+      <span class="sec-seal seal">參</span>
+      <div><h2><span class="br">「</span>名句拾穗<span class="br">」</span></h2><p class="sec-sub">點選翻面見白話・可複製留存</p></div>
+      <span class="sec-line" aria-hidden="true"></span>
+    </header>
+    <div class="quotes-track rv" id="quotesTrack" style="--d:.1s" tabindex="0" aria-label="名句卡片，可左右捲動"></div>
+    <div class="quotes-nav rv" style="--d:.15s">
+      <button type="button" class="q-arrow" id="qPrev" aria-label="往前捲動">‹</button>
+      <button type="button" class="q-arrow" id="qNext" aria-label="往後捲動">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 肆・小試身手 ══════════ -->
+<section id="quiz" class="sec">
+  <div class="wrap">
+    <header class="sec-head rv">
+      <span class="sec-seal seal">肆</span>
+      <div><h2><span class="br">「</span>小試身手<span class="br">」</span></h2><p class="sec-sub">六題・甲乙丙丁・即答即解，附原文依據</p></div>
+      <span class="sec-line" aria-hidden="true"></span>
+    </header>
+    <div class="quiz-card rv" id="quizBox" style="--d:.1s"></div>
+    <p class="quiz-best rv" id="quizBest" style="--d:.15s"></p>
+  </div>
+</section>
+
+<!-- ══════════ 伍・資源彙整 ══════════ -->
+<section id="links" class="sec">
+  <div class="wrap">
+    <header class="sec-head rv">
+      <span class="sec-seal seal">伍</span>
+      <div><h2><span class="br">「</span>資源彙整<span class="br">」</span></h2><p class="sec-sub">依上傳之〈禮記選（網址彙整）〉原檔繪製</p></div>
+      <span class="sec-line" aria-hidden="true"></span>
+    </header>
+    <div class="links-list" id="linksList"></div>
+    <div class="copyall-row rv"><button type="button" class="btn btn-ghost btn-sm" id="copyAllBtn">⧉ 複製全部清單</button></div>
+    <p class="links-note rv">四驛皆通往原站，本頁僅為學習輿圖與導覽；遊學歷程、探訪紀錄與測驗最佳成績，皆保存於本機瀏覽器，不上傳、不外流。</p>
+  </div>
+</section>
+</main>
+
+<!-- ══════════ 卷尾 ══════════ -->
+<footer class="site-foot">
+  <span class="foot-mark" aria-hidden="true">禮</span>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-motto">「人有禮則安，<br>無禮則危。」</p>
+        <p class="foot-src">——《禮記・曲禮上》</p>
+      </div>
+      <div>
+        <h4 class="foot-h">四驛啟程</h4>
+        <div class="foot-links">
+          <a href="https://p3688905-bit.github.io/Detailed-Rites1" target="_blank" rel="noopener">壹・禮記選文本選讀 ↗</a>
+          <a href="https://p3688905-bit.github.io/Detailed-Rites2" target="_blank" rel="noopener">貳・禮記選邏輯思辨 ↗</a>
+          <a href="https://p3688905-bit.github.io/Detailed-Rites3" target="_blank" rel="noopener">參・風雅敘事（遊戲）↗</a>
+          <a href="https://p3688905-bit.github.io/QuLi-Small-Theater-Map/" target="_blank" rel="noopener">肆・曲禮小劇場地圖 ↗</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="foot-h">頁內導覽</h4>
+        <div class="foot-links">
+          <a href="#map">遊學輿圖</a>
+          <a href="#stations">四驛導覽</a>
+          <a href="#quotes">名句拾穗</a>
+          <a href="#quiz">小試身手</a>
+          <a href="#links">資源彙整</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yearNow">2026</span> 禮記選・學習輿圖</span>
+      <span>一步一禮，一景一章</span>
+      <button type="button" class="to-top-link" id="footTop">回到卷首 ▲</button>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════ 驛站詳情抽屜 ══════════ -->
+<div class="dw-backdrop" id="dwBackdrop"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dwTitle" aria-hidden="true">
+  <div class="dw-head">
+    <p class="dw-kicker" id="dwKicker">第壹驛 / 四</p>
+    <div class="dw-title-row">
+      <span class="dw-seal seal" id="dwSeal">壹</span>
+      <div><h3 class="dw-title" id="dwTitle">文本選讀</h3><p class="dw-sub" id="dwSub"></p></div>
+    </div>
+    <button type="button" class="dw-close" id="dwClose" aria-label="關閉詳情">✕</button>
+  </div>
+  <div class="dw-body">
+    <span class="dw-form-tag" id="dwForm"></span>
+    <p class="dw-desc" id="dwDesc"></p>
+    <h4 class="dw-sec-h">驛中要覽</h4>
+    <ul class="dw-points" id="dwPoints"></ul>
+    <h4 class="dw-sec-h">隨行錦囊</h4>
+    <div class="dw-chips" id="dwChips"></div>
+    <div class="dw-meta">
+      <div class="meta-cell"><b>時長</b><span id="dwDuration"></span></div>
+      <div class="meta-cell"><b>深淺</b><span id="dwLevel"></span></div>
+      <div class="meta-cell"><b>先修</b><span id="dwPre"></span></div>
+    </div>
+  </div>
+  <div class="dw-foot">
+    <div class="dw-cta-row">
+      <a class="btn btn-primary" id="dwLink" href="#" target="_blank" rel="noopener">前往學習 ↗</a>
+      <button type="button" class="btn btn-jade" id="dwComplete">✓ 標記已畢</button>
+    </div>
+    <p class="dw-domain" id="dwDomain"></p>
+    <div class="dw-nav-row">
+      <button type="button" id="dwPrev">‹ 上一驛</button>
+      <button type="button" id="dwNext">下一驛 ›</button>
+    </div>
+  </div>
+</aside>
+
+<div class="toast-host" id="toastHost" aria-live="polite"></div>
+<canvas class="petal-canvas" id="petalCanvas" aria-hidden="true"></canvas>
+<button type="button" class="back-top seal" id="backTop" aria-label="回到卷首">頂</button>
+<script>
+(function(){
+'use strict';
+var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+/* ───────── 資料 ───────── */
+var STATIONS = [
+  { num:'壹', name:'禮記選文本選讀', title:'文本選讀', sub:'釋禮書院・卷讀原典',
+    form:'互動課文研讀・八卷', level:'入門・築基', duration:'約 60–90 分', pre:'無・由此啟程',
+    url:'https://p3688905-bit.github.io/Detailed-Rites1',
+    desc:'自「禮」字之義與字源出發，歷禮之初、三禮源流與今禮（昏喪），入〈曲禮〉課文選讀六則；原文附注釋、語譯，可直排閱讀、調整字級，殿以義理劄記與十題自測。',
+    points:['卷壹至肆：釋禮・字源「豊」・禮之初・三禮源流與成書','卷伍：今禮——三書六禮翻卡・喪禮流程・五服制度','卷陸：曲禮六則選讀——注釋・語譯・人生百年稱謂','卷柒至捌：義理討論劄記（本機保存）・小試身手十題'],
+    chips:['毋不敬章','人生百年章','為人子章','侍坐於先生章','侍坐於君子章','君子章'] },
+  { num:'貳', name:'禮記選邏輯思辨', title:'邏輯思辨', sub:'三問辯亭・明辨篤行',
+    form:'思辨研習・五卷附錄', level:'進階・明辨', duration:'約 60–90 分', pre:'建議先修：文本選讀',
+    url:'https://p3688905-bit.github.io/Detailed-Rites2',
+    desc:'以「定位→規範→實踐」三問重讀〈曲禮〉：十段年齡軸、六倫關係圖、八身分檢核表、十二時辰禮儀軸與七則情境判斷；每卷附正・反・合，末可生成「修身箋」一鍵複製。',
+    points:['卷一・定位：悼幼弱壯強艾耆老耄期頤——命名→賦權→課責','卷二・規範：六倫雙向義務・身分檢核勾選（本機留存）','卷三・實踐：心貌言三層模型・十二時辰・情境判斷七則','卷四至五：思辨六法工具箱・修身箋・研習測驗十二題'],
+    chips:['正名','差等分類','條件句推理','對稱互惠','下限檢驗','經權之辨'] },
+  { num:'參', name:'禮記·曲禮 ～ 風雅敘事 ～(遊戲)', title:'風雅敘事', sub:'風雅戲臺・敬學婉謙',
+    form:'古風視覺小說・分支敘事', level:'遊藝・應用', duration:'約 30–50 分', pre:'建議先修：文本選讀',
+    url:'https://p3688905-bit.github.io/Detailed-Rites3',
+    desc:'化身書院學子，賜名入學，於對話與抉擇間修習「敬・學・婉・謙」四德；可保存續讀、翻閱禮典、自動快進，結業依言行評第——如「循禮之士」。',
+    points:['四維數值：敬・學・婉・謙——抉擇即修行','禮典・知識：隨時查閱曲禮條文與講義','保存・讀取・回顧：進度存於本機，可續讀前卷','結業評第：依言行授等第，可重新修習'],
+    chips:['敬','學','婉','謙','結業評第','禮典・知識'] },
+  { num:'肆', name:'曲禮小劇場地圖', title:'曲禮小劇場', sub:'曲禮劇場・六齣故事',
+    form:'情境故事地圖・六齣', level:'融會・演禮', duration:'約 20–40 分', pre:'建議先修：思辨或敘事',
+    url:'https://p3688905-bit.github.io/QuLi-Small-Theater-Map/',
+    desc:'據〈曲禮上〉六齣故事繪製之遊學地圖：自敬之門啟程，經歲月亭、孝親里、侍坐堂、長者居，終登君子峰。點紅印開戲，一步一禮，一景一章；亦可隨機探訪。',
+    points:['敬之門：毋不敬・開篇總綱','歲月亭：人生十年——幼學・弱冠・壯室','孝親里：出必告・反必面','侍坐堂・長者居：先生問焉・進退有節','君子峰：君子之道・登高望遠'],
+    chips:['敬之門','歲月亭','孝親里','侍坐堂','長者居','君子峰'] }
+];
+var FILE_TXT = '禮記選文本選讀：https://p3688905-bit.github.io/Detailed-Rites1\n禮記選邏輯思辨：https://p3688905-bit.github.io/Detailed-Rites2\n禮記·曲禮 ～ 風雅敘事 ～(遊戲)：https://p3688905-bit.github.io/Detailed-Rites3\n曲禮小劇場地圖：https://p3688905-bit.github.io/QuLi-Small-Theater-Map/';
+var QUOTES = [
+  { q:'毋不敬，儼若思，安定辭，安民哉。', seal:'曲禮', cls:'', srcLabel:'《禮記・曲禮上》',
+    tr:'一切行為皆以「敬」為本：儀態端莊持重、若有所思，言辭平和而明確——如此方能使人信服安定。' },
+  { q:'敖不可長，欲不可從，志不可滿，樂不可極。', seal:'曲禮', cls:'', srcLabel:'《禮記・曲禮上》',
+    tr:'傲慢不可滋長，欲望不可放縱，心志不可自滿，享樂不可無度——四戒皆所以養「敬」。' },
+  { q:'禮尚往來。往而不來，非禮也；來而不往，亦非禮也。', seal:'曲禮', cls:'', srcLabel:'《禮記・曲禮上》',
+    tr:'禮貴相互往來：有往而無來、有來而無往，都不合於禮。' },
+  { q:'夫禮者，自卑而尊人。雖負販者，必有尊也，而況富貴乎！', seal:'曲禮', cls:'', srcLabel:'《禮記・曲禮上》',
+    tr:'禮是自我節制而尊重他人：連挑擔小販都有其尊嚴，何況富貴之人，更應知禮而不驕。' },
+  { q:'玉不琢，不成器；人不學，不知道。', seal:'學記', cls:'src-xj', srcLabel:'《禮記・學記》',
+    tr:'玉不經雕琢，成不了美器；人不經學習，便不會明白道理。' },
+  { q:'博學之，審問之，慎思之，明辨之，篤行之。', seal:'中庸', cls:'src-zy', srcLabel:'《禮記・中庸》',
+    tr:'廣博地學、詳盡地問、審慎地思、明晰地辨、切實地行——為學五序，缺一不可。' },
+  { q:'凡事豫則立，不豫則廢。', seal:'中庸', cls:'src-zy', srcLabel:'《禮記・中庸》',
+    tr:'任何事情，事先有所準備就能立；沒有準備，就會廢。' }
+];
+var QUIZ = [
+  { q:'「禮」的本字為何？', opts:['豐','豊','示','豆'], ans:1,
+    ex:'甲骨文「豊」頂部像兩串美玉、底部像有支架的建鼓，合為「擊鼓奏樂」，以美玉敬奉祖先與神靈；後因易與「豐」混淆，加「示」而成「禮」。',
+    ref:'文本選讀・卷貳「字源」' },
+  { q:'今本《禮記》相傳為戴聖所選，共計幾篇？', opts:['八十五篇','一百三十一篇','四十九篇','十三篇'], ans:2,
+    ex:'秦漢間儒者論禮之文凡一三一篇；戴德選八十五篇為《大戴禮記》，戴聖選四十九篇為《小戴禮記》——即今本《禮記》，〈曲禮〉為其首篇。',
+    ref:'文本選讀・卷肆「源流」' },
+  { q:'同是「三諫而不聽」，為人臣者「逃之」，為人子者「號泣而隨之」，其別何在？',
+    opts:['臣之地位低於子','君臣以義合可去，父子以天合不可絕','國君較父母易於勸說','此乃經文自相矛盾'], ans:1,
+    ex:'兩條共用「三諫」之程序，結論卻相反——關鍵只在關係能否解除：君臣義合，故可去；父子天合，故不離。義務隨關係性質而異，此為函數式推理。',
+    ref:'邏輯思辨・卷二「辨一」' },
+  { q:'「毋不敬，儼若思，安定辭」三者的內在次第為？',
+    opts:['言語→容貌→心態','容貌→言語→心態','心態→容貌→言語','三者無次第，可任意施行'], ans:2,
+    ex:'由內而外：心之敬、貌之儼、言之定。亦可由外檢內——辭不定則知貌不儼，貌不儼則知心不敬，故「安民哉」之效始於一人之敬。',
+    ref:'邏輯思辨・卷三「三層落實模型」' },
+  { q:'「入竟而問禁，入國而問俗，入門而問諱」最貼切的現代轉譯是？',
+    opts:['入境須申請許可','進入新場域前，先蒐集規則、習俗與禁忌','應先學會當地語言','到別人家中先問姓氏'], ans:1,
+    ex:'三「問」構成進入新場域的資訊蒐集程序：法禁（不可為）、風俗（宜如何）、忌諱（避免觸犯）；與「禮從宜，使從俗」相輔。',
+    ref:'邏輯思辨・卷三「情境六」' },
+  { q:'「卜筮不過三，卜筮不相襲」所防範的現代認知偏誤是？',
+    opts:['確認偏誤：反覆求證，直到得到想聽的答案','損失規避','錨定效應','從眾效應'], ans:0,
+    ex:'不反覆占問以求得己欲之答案，正是「確認偏誤」的古典戒條；與「疑事毋質，直而勿有」相輔——對可疑之事不強下斷言。',
+    ref:'邏輯思辨・卷三「情境五」' }
+];
+var KEYS = ['甲','乙','丙','丁'];
+var HAN = ['零','一','二','三','四','五','六'];
+
+/* ───────── 狀態 ───────── */
+var KEY = 'liji-map-v1';
+var state = { completed:[false,false,false,false], visited:[false,false,false,false], theme:'dawn', clouds:true, sound:true, best:0 };
+function loadState(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return;
+    var d = JSON.parse(raw);
+    if(d && Array.isArray(d.completed) && d.completed.length===4) state.completed = d.completed.map(Boolean);
+    if(d && Array.isArray(d.visited) && d.visited.length===4) state.visited = d.visited.map(Boolean);
+    if(d && (d.theme==='dawn' || d.theme==='dusk')) state.theme = d.theme;
+    if(d && typeof d.clouds==='boolean') state.clouds = d.clouds;
+    if(d && typeof d.sound==='boolean') state.sound = d.sound;
+    if(d && typeof d.best==='number') state.best = Math.max(0, Math.min(6, d.best));
+  }catch(e){}
+}
+function saveState(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function doneCount(){ return state.completed.filter(Boolean).length; }
+
+/* ───────── toast ───────── */
+var toastHost = $('#toastHost');
+function toast(msg, icon, actLabel, actFn){
+  while(toastHost.children.length >= 3){ toastHost.removeChild(toastHost.firstChild); }
+  var el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = '<span class="t-ico">' + (icon || '✦') + '</span><span>' + msg + '</span>';
+  if(actLabel){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 't-act'; b.textContent = actLabel;
+    b.addEventListener('click', function(){ if(actFn) actFn(); dismiss(); });
+    el.appendChild(b);
+  }
+  toastHost.appendChild(el);
+  var t = setTimeout(dismiss, 4200);
+  function dismiss(){ clearTimeout(t); if(!el.parentNode) return; el.classList.add('out'); setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 320); }
+}
+
+/* ───────── 音律（WebAudio 琴音） ───────── */
+var AC = window.AudioContext || window.webkitAudioContext;
+var actx = null, master = null, lastHover = 0;
+function ensureAudio(){
+  if(!AC || actx) return;
+  try{
+    actx = new AC();
+    master = actx.createGain();
+    master.gain.value = state.sound ? 0.9 : 0;
+    master.connect(actx.destination);
+  }catch(e){}
+}
+function audioReady(){ return state.sound && actx && actx.state === 'running'; }
+function pluck(freq, delay, vol, dur){
+  if(!audioReady()) return;
+  delay = delay || 0; vol = vol || 0.35; dur = dur || 1.3;
+  try{
+    var t = actx.currentTime + delay;
+    var o1 = actx.createOscillator(), o2 = actx.createOscillator();
+    var g = actx.createGain(), g2 = actx.createGain(), fl = actx.createBiquadFilter();
+    o1.type = 'sine'; o1.frequency.value = freq;
+    o2.type = 'triangle'; o2.frequency.value = freq * 2;
+    g2.gain.value = 0.12;
+    fl.type = 'lowpass'; fl.frequency.value = 2200; fl.Q.value = 0.7;
+    o1.connect(fl); o2.connect(g2); g2.connect(fl); fl.connect(g); g.connect(master);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0004, t + dur);
+    o1.start(t); o2.start(t); o1.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+  }catch(e){}
+}
+function sndTick(){ pluck(1180, 0, 0.07, 0.1); }
+function sndHover(){ var n = performance.now(); if(n - lastHover < 140) return; lastHover = n; pluck(1560, 0, 0.03, 0.06); }
+function sndOpen(){ pluck(440, 0, 0.16, 0.8); }
+function sndCorrect(){ pluck(659.26, 0, 0.28, 1.1); pluck(880, 0.09, 0.24, 1.2); }
+function sndWrong(){ pluck(196, 0, 0.2, 0.45); pluck(147, 0.12, 0.18, 0.5); }
+function sndRun(){ var ns = [523.25, 587.33, 659.26, 784, 880]; for(var i = 0; i < ns.length; i++){ pluck(ns[i], i * 0.09, 0.26, 1.6); } }
+function firstGesture(){ ensureAudio(); if(actx && actx.state === 'suspended'){ actx.resume().catch(function(){}); } }
+document.addEventListener('pointerdown', firstGesture, { once:true });
+document.addEventListener('keydown', firstGesture, { once:true });
+document.addEventListener('visibilitychange', function(){
+  if(!actx) return;
+  if(document.hidden){ actx.suspend().catch(function(){}); }
+  else if(state.sound){ actx.resume().catch(function(){}); }
+});
+setInterval(function(){
+  if(!audioReady() || document.hidden) return;
+  if(Math.random() < 0.45) return;
+  var ns = [261.63, 293.66, 329.63, 392, 440, 523.25];
+  pluck(ns[Math.floor(Math.random() * ns.length)], 0, 0.05, 2.6);
+}, 5200);
+function renderSound(){
+  $$('.js-sound').forEach(function(b){
+    b.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
+    var l = $('.snd-label', b);
+    if(l) l.textContent = state.sound ? '音律・開' : '音律・關';
+  });
+}
+$$('.js-sound').forEach(function(b){
+  b.addEventListener('click', function(){
+    state.sound = !state.sound;
+    ensureAudio();
+    if(actx){
+      if(actx.state === 'suspended'){ actx.resume().catch(function(){}); }
+      try{ master.gain.setTargetAtTime(state.sound ? 0.9 : 0, actx.currentTime, 0.03); }catch(e){}
+    }
+    renderSound(); saveState();
+    if(state.sound) pluck(523.25, 0.02, 0.25, 0.9);
+  });
+});
+
+/* ───────── 花瓣慶典 ───────── */
+var petalCanvas = $('#petalCanvas'), pctx = petalCanvas.getContext('2d');
+var petals = [], petalRaf = null, petalLast = 0;
+var PETAL_COLORS = ['#F2A9B4', '#E8C36A', '#9CCDB4', '#F6D7DC', '#F6C87E'];
+function sizePetalCanvas(){
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  petalCanvas.width = Math.floor(window.innerWidth * dpr);
+  petalCanvas.height = Math.floor(window.innerHeight * dpr);
+  pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function burstPetals(n){
+  if(RM) n = Math.min(n, 36);
+  sizePetalCanvas();
+  var w = window.innerWidth, h = window.innerHeight;
+  for(var i = 0; i < n; i++){
+    petals.push({
+      x: Math.random() * w, y: -20 - Math.random() * h * 0.35,
+      s: 5 + Math.random() * 7, vy: 70 + Math.random() * 95,
+      ph: Math.random() * 6.28, sw: 24 + Math.random() * 32,
+      rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 3,
+      c: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)]
+    });
+  }
+  if(petals.length > 260) petals = petals.slice(-260);
+  if(petalRaf === null){ petalLast = performance.now(); petalRaf = requestAnimationFrame(petalTick); }
+}
+function petalTick(t){
+  var dt = Math.min(0.05, (t - petalLast) / 1000); petalLast = t;
+  var w = window.innerWidth, h = window.innerHeight;
+  pctx.clearRect(0, 0, w, h);
+  petals = petals.filter(function(p){ return p.y < h + 30; });
+  for(var i = 0; i < petals.length; i++){
+    var p = petals[i];
+    p.y += p.vy * dt; p.ph += dt * 2; p.x += Math.sin(p.ph) * p.sw * dt; p.rot += p.vr * dt;
+    pctx.save(); pctx.translate(p.x, p.y); pctx.rotate(p.rot); pctx.fillStyle = p.c;
+    pctx.beginPath(); pctx.moveTo(0, -p.s);
+    pctx.bezierCurveTo(p.s * 0.9, -p.s * 0.6, p.s * 0.9, p.s * 0.5, 0, p.s);
+    pctx.bezierCurveTo(-p.s * 0.9, p.s * 0.5, -p.s * 0.9, -p.s * 0.6, 0, -p.s);
+    pctx.fill(); pctx.restore();
+  }
+  if(petals.length){ petalRaf = requestAnimationFrame(petalTick); }
+  else{ petalRaf = null; pctx.clearRect(0, 0, w, h); }
+}
+
+/* ───────── 輿圖 ───────── */
+var mapShell = $('#mapShell'), mapScroll = $('#mapScroll'), mapStage = $('#mapStage');
+var trail = $('#trailPath'), trailProg = $('#trailProg');
+var traveler = $('#traveler'), travelerBody = $('#travelerBody');
+var POS = [[250,460],[520,330],[790,455],[1035,250]];
+var total = 0, stationT = [0,0,0,0];
+var curT = 8, targetT = 8, face = 1, bobPh = 0;
+var mapVisible = true, mapRaf = null, mapLast = 0;
+var prevAll = false, drawerIdx = -1, lastFocus = null;
+function computeStationT(){
+  total = trail.getTotalLength();
+  var N = 800;
+  for(var s = 0; s < 4; s++){
+    var best = 0, bestD = Infinity;
+    for(var k = 0; k <= N; k++){
+      var L = total * k / N, pt = trail.getPointAtLength(L);
+      var dx = pt.x - POS[s][0], dy = pt.y - POS[s][1], d = dx * dx + dy * dy;
+      if(d < bestD){ bestD = d; best = L; }
+    }
+    stationT[s] = best;
+  }
+}
+function targetFromState(){
+  var last = -1;
+  for(var i = 0; i < 4; i++){ if(state.completed[i]) last = i; }
+  return last < 0 ? 8 : stationT[last];
+}
+function paintTraveler(bob){
+  var pt = trail.getPointAtLength(Math.max(0, Math.min(total, curT)));
+  traveler.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + (pt.y + bob).toFixed(1) + ')');
+  travelerBody.setAttribute('transform', 'scale(' + face + ' 1)');
+  var pct = Math.max(0, Math.min(100, curT / total * 100));
+  trailProg.setAttribute('stroke-dasharray', pct.toFixed(2) + ' ' + (100 - pct).toFixed(2));
+  trailProg.setAttribute('opacity', pct < 0.6 ? '0' : '0.95');
+}
+function mapTick(t){
+  if(!mapVisible || RM){ mapRaf = null; return; }
+  var dt = Math.min(0.05, (t - mapLast) / 1000); mapLast = t;
+  var diff = targetT - curT;
+  if(Math.abs(diff) > 0.4){ curT += diff * Math.min(1, dt * 2.6); face = diff < 0 ? -1 : 1; }
+  else{ curT = targetT; }
+  bobPh += dt * 2.1;
+  paintTraveler(Math.sin(bobPh) * 2.4);
+  mapRaf = requestAnimationFrame(mapTick);
+}
+function startMapLoop(){
+  if(RM){ curT = targetT; paintTraveler(0); return; }
+  if(mapRaf === null && mapVisible){ mapLast = performance.now(); mapRaf = requestAnimationFrame(mapTick); }
+}
+function centerStation(i){
+  if(mapScroll.scrollWidth <= mapScroll.clientWidth + 4) return;
+  var g = $('#st-' + i);
+  var gr = g.getBoundingClientRect(), cr = mapScroll.getBoundingClientRect();
+  var left = mapScroll.scrollLeft + (gr.left + gr.width / 2) - (cr.left + cr.width / 2);
+  mapScroll.scrollTo({ left: left, behavior: RM ? 'auto' : 'smooth' });
+}
+function celebrate(){
+  burstPetals(150); sndRun();
+  toast('遊學圓滿，四驛皆畢——禮成！', '禮');
+}
+function updateAll(opts){
+  opts = opts || {};
+  var cnt = doneCount();
+  $('#progFill').style.width = (cnt / 4 * 100) + '%';
+  $('#progText').textContent = cnt + ' / 4 驛';
+  $('#progBar').setAttribute('aria-valuenow', String(cnt));
+  for(var i = 0; i < 4; i++){
+    var g = $('#st-' + i);
+    g.classList.toggle('completed', state.completed[i]);
+    g.classList.toggle('visited', state.visited[i] && !state.completed[i]);
+    var card = $('[data-card="' + i + '"]');
+    if(card){
+      card.classList.toggle('completed', state.completed[i]);
+      card.classList.toggle('visited', state.visited[i] && !state.completed[i]);
+    }
+  }
+  targetT = targetFromState();
+  startMapLoop();
+  var all = cnt === 4;
+  if(all && !prevAll && !opts.silent){ celebrate(); }
+  prevAll = all;
+  if(drawerIdx >= 0) renderCompleteBtn();
+  saveState();
+}
+
+/* ───────── 抽屜 ───────── */
+var drawer = $('#drawer'), dwBackdrop = $('#dwBackdrop');
+function renderCompleteBtn(){
+  if(drawerIdx < 0) return;
+  var done = state.completed[drawerIdx], b = $('#dwComplete');
+  b.textContent = done ? '↺ 取消已畢' : '✓ 標記已畢';
+  b.classList.toggle('btn-jade', !done);
+  b.classList.toggle('btn-ghost', done);
+}
+function openDrawer(i, trigger){
+  var wasOpen = drawerIdx >= 0;
+  drawerIdx = i;
+  if(!wasOpen) lastFocus = trigger || document.activeElement;
+  var s = STATIONS[i];
+  $('#dwKicker').textContent = '第' + s.num + '驛 / 四';
+  $('#dwSeal').textContent = s.num;
+  $('#dwTitle').textContent = s.title;
+  $('#dwSub').textContent = s.sub;
+  $('#dwForm').textContent = s.form;
+  $('#dwDesc').textContent = s.desc;
+  $('#dwPoints').innerHTML = s.points.map(function(p){ return '<li>' + p + '</li>'; }).join('');
+  $('#dwChips').innerHTML = s.chips.map(function(c){ return '<span class="chip">' + c + '</span>'; }).join('');
+  $('#dwDuration').textContent = s.duration;
+  $('#dwLevel').textContent = s.level;
+  $('#dwPre').textContent = s.pre;
+  $('#dwLink').setAttribute('href', s.url);
+  $('#dwDomain').textContent = s.url;
+  renderCompleteBtn();
+  state.visited[i] = true;
+  updateAll({ silent:true });
+  drawer.classList.add('show');
+  dwBackdrop.classList.add('show');
+  drawer.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('drawer-open');
+  $('.dw-body', drawer).scrollTop = 0;
+  $('#dwClose').focus();
+  centerStation(i);
+  if(!wasOpen) sndOpen(); else sndTick();
+}
+function closeDrawer(){
+  if(drawerIdx < 0) return;
+  drawer.classList.remove('show');
+  dwBackdrop.classList.remove('show');
+  drawer.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('drawer-open');
+  drawerIdx = -1;
+  sndTick();
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$('#dwClose').addEventListener('click', closeDrawer);
+dwBackdrop.addEventListener('click', closeDrawer);
+$('#dwPrev').addEventListener('click', function(){ openDrawer((drawerIdx + 3) % 4); });
+$('#dwNext').addEventListener('click', function(){ openDrawer((drawerIdx + 1) % 4); });
+$('#dwComplete').addEventListener('click', function(){
+  if(drawerIdx < 0) return;
+  var i = drawerIdx;
+  state.completed[i] = !state.completed[i];
+  if(state.completed[i]){ sndCorrect(); toast('已畢：第' + STATIONS[i].num + '驛・' + STATIONS[i].title, '✓'); }
+  else{ sndTick(); toast('已取消已畢：' + STATIONS[i].title, '↺'); }
+  updateAll();
+});
+drawer.addEventListener('keydown', function(e){
+  if(e.key !== 'Tab') return;
+  var fs = $$('a[href], button:not([disabled])', drawer);
+  if(!fs.length) return;
+  var first = fs[0], last = fs[fs.length - 1];
+  if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+});
+$$('.station').forEach(function(g){
+  var i = parseInt(g.getAttribute('data-idx'), 10);
+  g.addEventListener('click', function(){ openDrawer(i, g); });
+  g.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openDrawer(i, g); }
+  });
+  g.addEventListener('pointerenter', sndHover);
+});
+
+/* ───────── 驛站卡 ───────── */
+function renderCards(){
+  $('#stationCards').innerHTML = STATIONS.map(function(s, i){
+    return '<article class="station-card rv" data-card="' + i + '" style="--d:' + (i * 0.08).toFixed(2) + 's">' +
+      '<span class="card-badge seal">畢</span>' +
+      '<div class="card-top"><span class="card-seal seal">' + s.num + '</span><span class="card-form">' + s.form + '</span></div>' +
+      '<div><h3 class="card-title">' + s.title + '</h3><p class="card-name">' + s.name + '</p></div>' +
+      '<p class="card-desc">' + s.desc + '</p>' +
+      '<div class="card-chips">' + s.chips.map(function(c){ return '<span class="chip">' + c + '</span>'; }).join('') + '</div>' +
+      '<div class="card-meta"><span>時長 <b>' + s.duration + '</b></span><span>深淺 <b>' + s.level + '</b></span></div>' +
+      '<div class="card-actions"><button type="button" class="btn btn-ghost btn-sm js-detail" data-idx="' + i + '">驛情</button>' +
+      '<a class="btn btn-primary btn-sm" href="' + s.url + '" target="_blank" rel="noopener">前往學習 ↗</a></div>' +
+      '</article>';
+  }).join('');
+}
+$('#stationCards').addEventListener('click', function(e){
+  var b = e.target.closest('.js-detail');
+  if(b) openDrawer(parseInt(b.getAttribute('data-idx'), 10), b);
+});
+
+/* ───────── 資源彙整 ───────── */
+function copyText(text, okMsg){
+  function fallback(){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if(ok){ sndTick(); toast(okMsg, '⧉'); }
+      else{ toast('複製未成，請手動選取文字', '✕'); }
+    }catch(e){ toast('複製未成，請手動選取文字', '✕'); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ sndTick(); toast(okMsg, '⧉'); }).catch(fallback);
+  }else{ fallback(); }
+}
+function renderLinks(){
+  $('#linksList').innerHTML = STATIONS.map(function(s, i){
+    return '<div class="link-row rv" style="--d:' + (i * 0.06).toFixed(2) + 's">' +
+      '<span class="link-seal seal">' + s.num + '</span>' +
+      '<div class="link-info"><p class="link-name">' + s.name + '</p><p class="link-url">' + s.url + '</p></div>' +
+      '<div class="link-actions"><button type="button" class="btn btn-ghost btn-sm" data-copy="' + i + '">⧉ 複製</button>' +
+      '<a class="btn btn-primary btn-sm" href="' + s.url + '" target="_blank" rel="noopener">開啟 ↗</a></div></div>';
+  }).join('');
+}
+$('#linksList').addEventListener('click', function(e){
+  var b = e.target.closest('[data-copy]');
+  if(!b) return;
+  var i = parseInt(b.getAttribute('data-copy'), 10);
+  copyText(STATIONS[i].url, '已複製連結：' + STATIONS[i].title);
+});
+$('#copyAllBtn').addEventListener('click', function(){ copyText(FILE_TXT, '已複製原檔清單（四驛網址）'); });
+
+/* ───────── 名句 ───────── */
+function renderQuotes(){
+  $('#quotesTrack').innerHTML = QUOTES.map(function(q, i){
+    return '<article class="quote-card" tabindex="0" role="button" aria-pressed="false" data-q="' + i + '" aria-label="名句：' + q.q + '（翻面見白話）">' +
+      '<div class="q-inner">' +
+      '<div class="q-face q-front"><span class="q-mark">「</span><p class="q-text">' + q.q + '</p>' +
+      '<div class="q-src"><span class="q-seal seal ' + q.cls + '">' + q.seal + '</span><span>' + q.srcLabel + '</span></div>' +
+      '<p class="q-hint">⟲ 翻面見白話</p></div>' +
+      '<div class="q-face q-back"><h4>白話譯</h4><p class="q-tr">' + q.tr + '</p>' +
+      '<button type="button" class="btn btn-ghost btn-sm q-copy" tabindex="-1" data-copyq="' + i + '">⧉ 複製名句</button></div>' +
+      '</div></article>';
+  }).join('');
+}
+var quotesTrack = $('#quotesTrack');
+function flipCard(card){
+  var on = card.classList.toggle('flip');
+  card.setAttribute('aria-pressed', on ? 'true' : 'false');
+  var cp = $('.q-copy', card); if(cp) cp.tabIndex = on ? 0 : -1;
+  sndTick();
+}
+quotesTrack.addEventListener('click', function(e){
+  var cp = e.target.closest('[data-copyq]');
+  if(cp){
+    var i = parseInt(cp.getAttribute('data-copyq'), 10);
+    copyText(QUOTES[i].q + '——' + QUOTES[i].srcLabel, '已複製名句');
+    return;
+  }
+  var card = e.target.closest('.quote-card');
+  if(card) flipCard(card);
+});
+quotesTrack.addEventListener('keydown', function(e){
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+  var card = e.target.closest('.quote-card');
+  if(card && e.target === card){ e.preventDefault(); flipCard(card); }
+});
+$('#qPrev').addEventListener('click', function(){ quotesTrack.scrollBy({ left:-330, behavior: RM ? 'auto' : 'smooth' }); sndTick(); });
+$('#qNext').addEventListener('click', function(){ quotesTrack.scrollBy({ left:330, behavior: RM ? 'auto' : 'smooth' }); sndTick(); });
+
+/* ───────── 小試身手 ───────── */
+var quizBox = $('#quizBox');
+var qi = 0, qscore = 0, qlock = false, qmarks = [];
+function renderBest(){
+  $('#quizBest').textContent = state.best > 0 ? '本機最佳成績：' + state.best + ' / 6' : '尚無作答紀錄——一試便知禮深幾許。';
+}
+function renderQuiz(){
+  if(qi >= QUIZ.length){ renderResult(); return; }
+  var item = QUIZ[qi];
+  qlock = false;
+  var dots = QUIZ.map(function(_, j){
+    var cls = j < qi ? qmarks[j] : (j === qi ? 'cur' : '');
+    return '<span class="qdot ' + cls + '"></span>';
+  }).join('');
+  var opts = item.opts.map(function(o, k){
+    return '<button type="button" class="qopt" data-opt="' + k + '"><span class="opt-key">' + KEYS[k] + '</span><span>' + o + '</span></button>';
+  }).join('');
+  quizBox.innerHTML =
+    '<div class="quiz-head"><span class="quiz-kicker">第' + HAN[qi + 1] + '題・共六題</span><div class="qdots">' + dots + '</div></div>' +
+    '<h3 class="quiz-q">' + item.q + '</h3>' +
+    '<div class="quiz-opts">' + opts + '</div>' +
+    '<div class="q-expl"></div>' +
+    '<div class="quiz-foot"><span class="quiz-score">得分 ' + qscore + ' / 6</span>' +
+    '<button type="button" class="btn btn-primary btn-sm quiz-next">' + (qi === QUIZ.length - 1 ? '觀結業評第' : '下一題 ›') + '</button></div>';
+}
+function renderResult(){
+  var r;
+  if(qscore === 6) r = { ch:'狀', rank:'狀元・循禮之士', note:'六題皆中，敬已內化於心。可往「曲禮小劇場」演禮，或回「邏輯思辨」深研經權之辨。' };
+  else if(qscore === 5) r = { ch:'進', rank:'進士・明禮達義', note:'僅一題之差。建議重讀該題之原文依據，再戰一回，狀元可期。' };
+  else if(qscore >= 3) r = { ch:'秀', rank:'秀才・知書識禮', note:'已識禮之大體。建議先修「文本選讀」六則，再入「邏輯思辨」三問，補其未明處。' };
+  else r = { ch:'童', rank:'童蒙・初啟禮門', note:'禮門初啟，莫急莫躁。請自「文本選讀」徐徐展卷，誦讀毋不敬章，再來小試。' };
+  if(qscore > state.best){ state.best = qscore; saveState(); }
+  renderBest();
+  quizBox.innerHTML =
+    '<div class="quiz-result">' +
+    '<span class="result-seal seal">' + r.ch + '</span>' +
+    '<h3 class="result-rank">' + r.rank + '</h3>' +
+    '<p class="result-score">答對 ' + qscore + ' / 6 題</p>' +
+    '<p class="result-note">' + r.note + '</p>' +
+    '<div class="result-actions"><button type="button" class="btn btn-primary" data-restart>↺ 重新作答</button>' +
+    '<a class="btn btn-ghost" href="#stations">前往驛站複習</a></div></div>';
+  if(qscore === 6){ burstPetals(140); sndRun(); }
+  else if(qscore >= 4){ sndCorrect(); }
+  else{ sndTick(); }
+}
+quizBox.addEventListener('click', function(e){
+  var opt = e.target.closest('[data-opt]');
+  if(opt && !qlock){
+    qlock = true;
+    var k = parseInt(opt.getAttribute('data-opt'), 10);
+    var item = QUIZ[qi];
+    var wrap = $('.quiz-opts', quizBox);
+    wrap.classList.add('locked');
+    $$('.qopt', wrap).forEach(function(b, j){
+      if(j === item.ans) b.classList.add('correct');
+      else if(j === k) b.classList.add('wrong');
+      else b.classList.add('dim');
+    });
+    var ok = k === item.ans;
+    qmarks[qi] = ok ? 'done' : 'miss';
+    if(ok){ qscore++; sndCorrect(); } else{ sndWrong(); }
+    var ex = $('.q-expl', quizBox);
+    ex.innerHTML = '<b>' + (ok ? '答對了！' : '再想想——正解為「' + KEYS[item.ans] + '」。') + '</b> ' + item.ex + '<span class="q-ref">依據：' + item.ref + '</span>';
+    ex.classList.add('show');
+    $('.quiz-score', quizBox).textContent = '得分 ' + qscore + ' / 6';
+    $('.quiz-next', quizBox).classList.add('show');
+    var dot = $$('.qdot', quizBox)[qi];
+    if(dot){ dot.classList.remove('cur'); dot.classList.add(qmarks[qi]); }
+    return;
+  }
+  if(e.target.closest('.quiz-next')){ qi++; sndTick(); renderQuiz(); return; }
+  if(e.target.closest('[data-restart]')){ qi = 0; qscore = 0; qmarks = []; sndTick(); renderQuiz(); }
+});
+
+/* ───────── 輿圖工具列 ───────── */
+function applyTheme(){
+  mapShell.setAttribute('data-theme', state.theme);
+  $$('.js-theme').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-theme') === state.theme ? 'true' : 'false');
+  });
+}
+$$('.js-theme').forEach(function(b){
+  b.addEventListener('click', function(){
+    state.theme = b.getAttribute('data-theme');
+    applyTheme(); saveState(); sndTick();
+  });
+});
+var cloudsBtn = $('#cloudsBtn');
+function applyClouds(){
+  mapShell.classList.toggle('no-clouds', !state.clouds);
+  cloudsBtn.setAttribute('aria-pressed', state.clouds ? 'true' : 'false');
+  $('#cloudsLabel').textContent = state.clouds ? '雲霧・舒' : '雲霧・斂';
+}
+cloudsBtn.addEventListener('click', function(){ state.clouds = !state.clouds; applyClouds(); saveState(); sndTick(); });
+$('#randomBtn').addEventListener('click', function(){
+  var i = Math.floor(Math.random() * 4);
+  openDrawer(i, $('#randomBtn'));
+});
+var resetBtn = $('#resetBtn'), resetArmed = false, resetTimer = null;
+function disarmReset(){
+  clearTimeout(resetTimer); resetArmed = false;
+  resetBtn.classList.remove('armed');
+  resetBtn.textContent = '↺ 重置歷程';
+}
+resetBtn.addEventListener('click', function(){
+  if(!resetArmed){
+    if(doneCount() === 0 && !state.visited.some(Boolean)){ toast('歷程本就是空的——尚未啟程', '✦'); return; }
+    resetArmed = true;
+    resetBtn.classList.add('armed');
+    resetBtn.textContent = '確定重置？';
+    sndTick();
+    resetTimer = setTimeout(disarmReset, 3200);
+    return;
+  }
+  disarmReset();
+  var snap = { c: state.completed.slice(), v: state.visited.slice() };
+  state.completed = [false,false,false,false];
+  state.visited = [false,false,false,false];
+  prevAll = false;
+  updateAll({ silent:true });
+  sndWrong();
+  toast('遊學歷程已重置', '↺', '復原', function(){
+    state.completed = snap.c; state.visited = snap.v;
+    updateAll({ silent:true });
+    toast('已復原歷程', '✓');
+  });
+});
+function updateScrollHint(){
+  var can = mapScroll.scrollWidth > mapScroll.clientWidth + 4;
+  mapStage.classList.toggle('can-scroll', can);
+  $('#mapHint').textContent = can ? '左右滑動覽全圖・點選驛站印章' : '點選驛站印章，展開學習詳情';
+}
+
+/* ───────── 導覽 / 捲動 ───────── */
+var siteNav = $('#siteNav'), menuBtn = $('#menuBtn'), navPanel = $('#navPanel');
+var backTop = $('#backTop'), heroSec = $('#top'), heroContent = $('#heroContent');
+var plxLayers = $$('.hero-svg [data-plx]');
+function closePanel(){
+  navPanel.classList.remove('open');
+  menuBtn.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+}
+menuBtn.addEventListener('click', function(){
+  var open = navPanel.classList.toggle('open');
+  menuBtn.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  sndTick();
+});
+navPanel.addEventListener('click', function(e){ if(e.target.closest('a')) closePanel(); });
+function onScroll(){
+  var y = window.scrollY || window.pageYOffset;
+  siteNav.classList.toggle('scrolled', y > 10);
+  backTop.classList.toggle('show', y > 640);
+  if(!RM){
+    var hh = heroSec.offsetHeight;
+    if(y < hh + 80){
+      plxLayers.forEach(function(l){
+        var f = parseFloat(l.getAttribute('data-plx'));
+        l.style.transform = 'translate3d(0,' + (y * f).toFixed(1) + 'px,0)';
+      });
+      heroContent.style.opacity = Math.max(0, 1 - y / (hh * 0.85)).toFixed(3);
+      heroContent.style.transform = 'translateY(' + (y * 0.12).toFixed(1) + 'px)';
+    }
+  }
+}
+var scrollTick = false;
+window.addEventListener('scroll', function(){
+  if(scrollTick) return;
+  scrollTick = true;
+  requestAnimationFrame(function(){ scrollTick = false; onScroll(); });
+}, { passive:true });
+function goTop(){ window.scrollTo({ top:0, behavior: RM ? 'auto' : 'smooth' }); sndTick(); }
+backTop.addEventListener('click', goTop);
+$('#footTop').addEventListener('click', goTop);
+$$('a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(){ sndTick(); }); });
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    if(drawerIdx >= 0) closeDrawer();
+    else if(navPanel.classList.contains('open')) closePanel();
+  }
+});
+var resizeTick = false;
+window.addEventListener('resize', function(){
+  if(resizeTick) return;
+  resizeTick = true;
+  requestAnimationFrame(function(){
+    resizeTick = false;
+    updateScrollHint();
+    if(window.innerWidth > 900) closePanel();
+    if(petals.length) sizePetalCanvas();
+  });
+});
+
+/* ───────── 進場 / 現行段 ───────── */
+function observeReveals(){
+  var els = $$('.rv:not(.on)');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(el){ el.classList.add('on'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('on'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function(el){ io.observe(el); });
+}
+function observeSections(){
+  if(!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var id = en.target.id;
+      $$('[data-nav]').forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-nav') === id); });
+    });
+  }, { rootMargin:'-40% 0px -55% 0px' });
+  ['map','stations','quotes','quiz','links'].forEach(function(id){ var el = document.getElementById(id); if(el) io.observe(el); });
+}
+function observeMap(){
+  if(!('IntersectionObserver' in window)){ mapVisible = true; startMapLoop(); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      mapVisible = en.isIntersecting;
+      if(mapVisible) startMapLoop();
+    });
+  }, { rootMargin:'80px', threshold: 0.02 });
+  io.observe(mapShell);
+}
+
+/* ───────── 啟程 ───────── */
+loadState();
+renderSound();
+applyTheme();
+applyClouds();
+renderCards();
+renderLinks();
+renderQuotes();
+renderQuiz();
+renderBest();
+computeStationT();
+prevAll = doneCount() === 4;
+updateAll({ silent:true });
+paintTraveler(0);
+observeReveals();
+observeSections();
+observeMap();
+updateScrollHint();
+onScroll();
+$('#yearNow').textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
